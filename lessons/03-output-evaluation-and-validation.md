@@ -1,26 +1,30 @@
-# Lesson 3: Output Evaluation and Validation
+# Lesson 03: Output Evaluation and Quality Control
 
-**Exam domain:** D2 Output Evaluation and Validation (21%, the largest domain) · **Time in session:** Segment 2, about 20 minutes
+**Exam domain:** D2 Output Evaluation and Quality Control (20%, the largest domain) · **Time in session:** Segment 2, about 20 minutes
 
 ## What the exam asks
 
-Verbatim objectives from the Exam Guide:
+Verbatim skills from the Exam Guide v1.1, Section 5:
 
-- Evaluate Claude-generated outputs for accuracy and completeness
-- Identify hallucinations, inconsistencies, and biases in responses
-- Apply fact-checking and validation techniques
-- Determine when human review or additional verification is required
-- Edit, adapt, refine, and compare outputs for the intended audience
-- Organize and curate information and select appropriate output formats (artifacts, inline, structured data)
+- **Output Evaluation and Fitness for Purpose.** Evaluating a Claude output against its requirements, source material, or professional standards, including accuracy, completeness, relevance, fitness for purpose, and classification as ready to use, requiring revision, or requiring human correction.
+- **Hallucination Detection and Verification.** Analyzing outputs for unsupported content, including fabricated citations, confident invented specifics, inconsistencies, and bias, and applying verification techniques such as source checking, citation review, and independent confirmation before the output is used.
+- **Review Depth and Escalation.** Evaluating the risk and accountability profile of an AI-assisted work product and its intended use, including consequence of error, internal-draft versus external-delivery standards, and what must be independently verified, corrected, or escalated for human review.
+- **Output Adaptation and Format Selection.** Applying editing, adaptation, and output-format selection to a raw Claude output for its audience or delivery channel, including inline responses, artifacts, structured data, code-executed results for computation that must be exact, and Skill-produced documents.
 
-Expect about 13 items from this domain. In 4D terms, it is **Discernment** (judging the output) with a share of **Diligence** (vouching for what you send). The official prep course states the goal plainly: evaluate and validate Claude's output "so that you can stand behind every deliverable you put your name on."
+Expect about 12 items from this domain. In 4D terms, it is **Discernment** (judging the output) with a share of **Diligence** (vouching for what you send). The official prep course states the goal plainly: evaluate and validate Claude's output "so that you can stand behind every deliverable you put your name on."
 
 ## Key ideas
 
 ### Accuracy and completeness are separate checks
 
+Judge every output against its requirements, its sources, or the professional standards for the work, on four checks:
+
 - **Accuracy:** is every statement true according to the source of record?
 - **Completeness:** did the output include everything that matters?
+- **Relevance:** does it answer this request, for this audience?
+- **Fitness for purpose:** can it do the job it is meant for (decide, send, file, act on)?
+
+Then classify it: **ready to use**, **needs revision** (you or Claude can fix it with another pass), or **needs human correction** (someone with the knowledge or authority must fix it before use).
 
 An output can be 100% accurate and still fail by omission. Extraction and summary tasks fail by omission more often than by error. You catch omissions only by reading the source as well as the output.
 
@@ -43,8 +47,8 @@ Anthropic's Capabilities and Limitations course puts it simply: "Fabrication con
 | Looks reassuring | Why it proves nothing |
 |---|---|
 | Claude sounds confident | Stated confidence is loosely calibrated to actual reliability |
-| Claude rates its own confidence as high | Official Sample 1 rejects this. Self-reported confidence "is not a reliable accuracy signal." |
-| Claude re-checks its own answer and confirms it | The check is not independent of the thing being checked |
+| Claude rates its own confidence as high | Self-reported confidence is not evidence |
+| Claude re-checks its own answer and confirms it | The check is not independent of the thing being checked. Official Sample 1 makes the same point: asking Claude to confirm its own output "is not independent confirmation." |
 | Two runs agree | Consistency is not accuracy. (Two runs that **disagree** are a useful warning sign.) |
 | It cites a source | Citations make verification easy. You still have to open them. |
 | The output is polished, formatted, or in an artifact | Anthropic's AI Fluency research found people check facts less often when the output is a polished artifact |
@@ -74,7 +78,7 @@ Scale the scrutiny to the stakes. A quick lookup needs a glance. Work that shape
 | Brainstorm, first draft for yourself | Skim for usefulness |
 | Internal summary others will act on | Verify names, numbers, dates, and quotes against the source |
 | Anything external-facing (customers, press, regulators) | Verify specifics, plus review by the accountable owner before it goes out |
-| Legal, healthcare, insurance, finance and lending, employment and housing, academic testing, media | Review by a **qualified professional** in that field. These are high-risk use cases under Anthropic's Usage Policy, which also requires disclosure of AI involvement. |
+| Advice or a decision about a specific person in a high-risk area (such as legal, medical, finance, credit, insurance, housing, employment, or education) | Review by a **qualified person** in that field before it is delivered or acted on. Anthropic's Usage Policy requires this, plus telling the person that AI was used. Lesson 06 has the full list. |
 | Decisions about people (hiring, performance, promotion) | Claude can organize information. A human owns the decision. |
 
 A reviewer counts only if they are qualified, see the evidence, have the authority to stop the work, and review before the consequential step. "Add a human somewhere" is not enough.
@@ -97,6 +101,8 @@ When you compare two drafts, compare them against the goal and the audience. Len
 | **Artifact** | A standalone deliverable to edit, reuse, or share by link | One-page brief, tracker, dashboard, checklist |
 | **File creation** | Someone needs a downloadable Word, Excel, PowerPoint, or PDF file | A .docx memo for legal's document system |
 | **Structured data** | The output feeds another step, tool, or spreadsheet | A table or CSV with fixed columns |
+| **Code-executed result** | A number must be exact | The total refund amount across a 3,000-row export |
+| **Skill-produced document** | A Skill encodes the house format (.docx, .xlsx, .pptx, .pdf) | A client report in the firm's standard template |
 
 Ask for the deliverable as well as the content. "Summarize our Q3 results" gets a chat reply. "Turn our Q3 results into a one-page doc for the leadership team" gets an artifact.
 
@@ -114,7 +120,7 @@ Ask for the deliverable as well as the content. "Summarize our Q3 results" gets 
 
 ## Demo: spot the errors, then verify with quotes
 
-**Goal:** find the six problems in an AI-written compliance summary, use quote-first prompting to verify it, and pick the right output format for the corrected version. This is official Sample 1 as a hands-on exercise.
+**Goal:** find the six problems in an AI-written compliance summary, use quote-first prompting to verify it, and pick the right output format for the corrected version. It practices the move official Sample 1 rewards: check each cited specific against the source before the output goes out.
 
 **Files:**
 
@@ -215,4 +221,4 @@ Now give me the requirements as a table with columns: Section | Requirement | Ap
 
 ---
 
-**Next:** [Lesson 4: Workflow Integration and Solution Design](04-workflow-integration.md)
+**Next:** [Lesson 04: Workflow Design and Integration](04-workflow-integration.md)

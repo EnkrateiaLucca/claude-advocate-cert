@@ -1,15 +1,16 @@
-# Lesson 2: Prompting and Task Execution
+# Lesson 02: Task Definition and Prompting
 
-**Exam domain:** D1 Prompting and Task Execution (14%) · **Time in session:** Segment 2, about 15 minutes
+**Exam domain:** D1 Task Definition and Prompting (15%) · **Time in session:** Segment 2, about 15 minutes
 
 ## What the exam asks
 
-Verbatim objectives from the Exam Guide:
+Verbatim skills from the Exam Guide v1.1, Section 5:
 
-- Create effective prompts for business and technical tasks
-- Apply task decomposition techniques to structure complex requests
-- Iterate prompts to improve output quality
-- Adapt prompting strategies based on task type (analysis, research, drafting, brainstorming)
+- **Prompt Construction.** Applying prompt structure to a business objective, its audience, constraints, and source material, including role, context, task, output format, and the context Claude does not have by default, to produce a first response that is fit for purpose.
+- **Task Decomposition and Sequencing.** Applying task decomposition to deliverables too large or multifaceted for a single request, including staged prompts, follow-ups, Project workflows, prompting-strategy differences by task type, and validation checkpoints between steps.
+- **Prompt Diagnosis and Iteration.** Analyzing an underperforming prompt and its output to attribute the deficiency to a specification gap, including missing context, ambiguous instruction, absent constraint, or wrong strategy for the task type, and judging when to iterate, restart, or change approach.
+
+Lesson 7 covers the diagnosis half of the third skill in more depth.
 
 In 4D terms, this domain is **Description**: communicating clearly enough that Claude can do the work the way you need it done.
 
@@ -72,6 +73,8 @@ One giant prompt that asks for six things tends to produce shallow work on all s
 
 Each step should produce something you can check. A checkpoint also counters reasoning drift on long, dependent tasks.
 
+For deliverables spanning days or people, run the stages in a Project: rules in instructions, each checked stage output saved to knowledge.
+
 ### Iteration
 
 Your first prompt rarely produces the final result. Iterate with **specific** feedback.
@@ -128,7 +131,7 @@ When Claude follows an instruction literally but uselessly, restate the goal. Re
 Summarize these notes and tell me what to do.
 ```
 
-3. Note what you got. Typical problems: no owners or dates, a generic "next steps" list, and possibly invented owners for items nobody owns.
+3. Note what you got. It may look polished. Check it against the notes. Typical problems: it mixes facts from the notes with Claude's own advice, suggests owners and deadlines the notes don't contain, and doesn't know which attendee you are.
 4. Start a **new chat**, upload the file again, and run the structured prompt. This is step 1 of a chain, with a checkpoint:
 
 ```
@@ -152,7 +155,7 @@ Example row:
 5. **Checkpoint.** Compare the table with the notes yourself before going on. Check that:
    - the weekly ticket summary shows **Unassigned** (the notes say nobody owns it)
    - Mei's "let the AI send the promo emails automatically" shows **No decision**
-   - the dates are Oct 20 (webinar assets), Nov 1 (budget freeze), and Thursday (next sync)
+   - the dates are Jan 20 (webinar assets), Feb 1 (budget freeze), and Thursday (next sync)
    - the budget freeze and IT review for AI tool spend appear as a dependency
 6. If anything is wrong, give specific feedback. For example:
 
@@ -183,9 +186,9 @@ Review your email against these criteria and list any failures before revising: 
 Earlier I used this prompt: "Summarize these notes and tell me what to do." Explain in three bullets why it produced weak output, and rewrite it using role, context, task, constraints, and format.
 ```
 
-**What a good result looks like:** a table with six to eight rows, no invented owners or dates, the legal check and IT review flagged, and an email under 150 words that asks for owners and leaves the automation question open. The self-review lists concrete checks. "Looks good" is not a review.
+**What a good result looks like:** a table with five to eight rows, no invented owners or dates, the legal check and IT review flagged, and an email under 150 words that asks for owners and leaves the automation question open. The self-review lists concrete checks. "Looks good" is not a review.
 
-**Debrief:** the structured prompt fixed the output with role, context, a precise format, an example row, and an explicit rule for missing information. Decomposition put a human checkpoint between extraction and drafting, so errors got caught before they spread into the email. The iteration step used specific feedback in place of "make it better." Each of these maps to one D1 objective.
+**Debrief:** the structured prompt fixed the output with role, context, a precise format, an example row, and an explicit rule for missing information. Decomposition put a human checkpoint between extraction and drafting, so errors got caught before they spread into the email. The iteration step used specific feedback in place of "make it better." Each of these maps to one D1 skill.
 
 ## Use cases to work through
 
@@ -221,4 +224,4 @@ Earlier I used this prompt: "Summarize these notes and tell me what to do." Expl
 
 ---
 
-**Next:** [Lesson 3: Output Evaluation and Validation](03-output-evaluation-and-validation.md)
+**Next:** [Lesson 03: Output Evaluation and Quality Control](03-output-evaluation-and-validation.md)

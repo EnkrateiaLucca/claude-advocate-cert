@@ -1,6 +1,6 @@
 # Lesson 05: Projects and Knowledge Management
 
-**Exam domain: D5 Configuration and Knowledge Management (12%)** · Time in session: about 12 minutes (Segment 3, after Lesson 04)
+**Exam domain: D5 Configuration and Knowledge Management (15%)** · Time in session: about 12 minutes (Segment 3, after Lesson 04)
 
 4Ds lens: **Description**. A Project is a description you write once so every later chat starts with the right context.
 
@@ -8,14 +8,14 @@
 
 ## 1. What the exam asks
 
-The exam guide lists four objectives for this domain (verbatim):
+The exam guide lists four skills for this domain (verbatim, Exam Guide v1.1, Section 5):
 
-- Configure Claude Projects with instructions and knowledge sources
-- Manage uploaded knowledge and connectors (e.g., Google Drive, Gmail)
-- Create effective system-level instructions
-- Inform, maintain, and update Claude configurations, knowledge sources, and instructions
+- **Project Configuration.** Applying Project configuration to a defined recurring use case, including instructions, knowledge sources, Skills, and scoped memory, and choosing among instruction, knowledge source, and Skill for each requirement while keeping unrelated work streams isolated.
+- **Connector and Knowledge Management.** Applying connector and knowledge management to the sources a workflow needs, including connecting sources such as Google Drive and Gmail, upload-versus-connector trade-offs, curating uploads, and keeping connected knowledge current, relevant, and free of noise.
+- **Persistent-Instruction Design.** Applying persistent-instruction design to repeated interactions that require consistent behavior, including Project instructions and other persistent instructions, the division of labor between persistent instructions and per-request prompts, and anticipating the use cases and constraints that keep outputs uniform.
+- **Configuration Lifecycle and Degradation.** Evaluating an established Claude configuration whose output quality has shifted, including instructions, knowledge freshness, Skill versions, and accumulated memory, to attribute the degradation to the responsible layer and restore performance.
 
-Expect about seven items. Most of them describe a team whose Project, instructions, or connector is set up badly and ask for the best fix.
+Expect about nine items. Most of them describe a team whose Project, instructions, or connector is set up badly and ask for the best fix. Official Sample 2 shows the pattern: a Project starts citing a retired pricing schedule and another client's terminology, so the fix is to replace the stale knowledge file and delete the cross-client memories. Lesson 07 covers the degradation skill in more depth.
 
 ---
 
@@ -27,7 +27,7 @@ Exam items often test placement. Learn this table.
 
 | You want Claude to... | Put it in | Scope |
 |---|---|---|
-| Follow your company's house rules in every chat | Organization instructions (set by an admin on Enterprise) | Everyone in the org |
+| Follow your company's house rules in every chat | Organization instructions (set by an Owner on Team and Enterprise, under Organization settings › Organization and access, 3,000 characters) | Everyone in the org |
 | Know who you are, your shorthand, your format preferences | Personal instructions in Settings | All your chats |
 | Behave a certain way for one workstream (tone, process, format, guardrails) | **Project instructions** | Every chat in that Project |
 | Know reference material for one workstream (style guide, policy, fact sheet) | **Project knowledge** | Every chat in that Project |
@@ -35,6 +35,7 @@ Exam items often test placement. Learn this table.
 | Read live or frequently changing files and email | **Connector** (Google Drive, Gmail, and others) | Whatever the connected account can see |
 | Recall details from past conversations | **Memory** | Per Project, or global outside Projects |
 | Handle today's one-off details (this client, this deadline) | The chat prompt | That message |
+| Keep a different client or workstream separate | **Its own Project** | Separate knowledge and memory, so nothing carries across |
 
 A short way to remember the middle rows: **instructions say how Claude should behave, knowledge says what Claude should know, and a Skill says how to do a repeatable task.** Anthropic's Claude 101 course puts it as "Projects store knowledge, skills perform tasks."
 
@@ -54,11 +55,12 @@ Facts that show up in exam items:
 - **Context isolation.** A file you upload inside one chat stays in that chat. Other chats in the same Project cannot see it. Add the file to Project knowledge if every chat needs it.
 - **Retrieval mode.** When knowledge grows close to the context limit, Claude switches to searching the Project's files and pulling only the relevant parts. This expands capacity by up to 10x on paid plans, and the interface shows an indicator when it is on.
 - **Name files descriptively.** "Travel-Policy-2026-10.pdf" helps Claude more than "policy.pdf". Refer to documents by name in your questions.
-- **Sharing permissions** on Team and Enterprise: *Can view* (chat with the Project and use its knowledge), *Can edit* (change instructions and knowledge, manage members), and *Owner*.
+- **Sharing permissions** on Team and Enterprise: *Can view* (chat with the Project and use its knowledge), and *Can edit* (change instructions and knowledge, manage members).
+- **New Projects (beta).** Team/Enterprise may show the new Projects (beta), where Claude runs work as parallel threads; this course and the exam use classic Projects.
 
-### Effective system-level instructions
+### Persistent-instruction design
 
-Project instructions act as system-level instructions for every chat in the Project. Strong instructions share five features:
+Project instructions are persistent instructions: they apply to every chat in the Project, while the per-request prompt carries only what changes each time. Strong instructions share five features:
 
 | Feature | Weak | Strong |
 |---|---|---|
@@ -85,7 +87,7 @@ Test a new connector with a plain question: "Can you access my Google Drive? Lis
 
 ### Skills and memory
 
-- **Skills** are folders of instructions and resources that Claude loads when a request matches the Skill's description. They need *Code execution and file creation* turned on in Settings. You can create one by describing the task to Claude in a conversation. Install custom Skills only from trusted sources.
+- **Skills** are folders of instructions and resources that Claude loads when a request matches the Skill's description. They need *Create and edit files* turned on (Settings › Capabilities). Manage them on the Plugins page (skills, connectors and plugins in one place). You can create one by describing the task to Claude in a conversation. Install custom Skills only from trusted sources.
 - **Memory** saves details from your conversations. Each Project has its own memory space. You can view, edit, and delete memory in Settings. On Team and Enterprise plans, owners control whether memory is available. Memory helps continuity. It is not a source of truth, so keep authoritative facts in knowledge files.
 
 ### Maintaining configurations
@@ -182,7 +184,7 @@ How long are Northwind courses, and how many learners have we had?
 
 1. Open `project-knowledge-brand-voice.md` on your computer in any text editor.
 2. Change `12,000+ learners` to `15,000+ learners`.
-3. Save it under a dated name: `project-knowledge-brand-voice-2026-10.md`.
+3. Save it under a dated name: `project-knowledge-brand-voice-2026-12.md`.
 4. In the Project, **remove** the old file from knowledge, then upload the new one.
 5. Rerun the question from step 6 in a new chat.
 
@@ -192,9 +194,9 @@ How long are Northwind courses, and how many learners have we had?
 
 ### Debrief
 
-- Steps 2 and 3 cover *Configure Claude Projects with instructions and knowledge sources*.
-- Step 3 shows *Create effective system-level instructions*: role, source rule, process, format, and a guardrail for missing facts.
-- Steps 6 and 7 cover *Inform, maintain, and update Claude configurations*: replace the stale file, then retest with a known question.
+- Steps 2 and 3 cover *Project Configuration*.
+- Step 3 shows *Persistent-Instruction Design*: role, source rule, process, format, and a guardrail for missing facts.
+- Steps 6 and 7 cover *Configuration Lifecycle and Degradation*: replace the stale file, then retest with a known question.
 - Step 8 is a classic exam distractor. A rule in the description does nothing.
 
 ---
@@ -248,7 +250,7 @@ A Skill fits a repeatable procedure that Claude should run whenever the task com
 - Help center, *What are projects?*: https://support.claude.com/en/articles/9517075-what-are-projects
 - Help center, *Use Google Workspace connectors*: https://support.claude.com/en/articles/10166901-use-google-workspace-connectors
 - Help center, Memory: https://support.claude.com/en/articles/11817273
-- Exam Guide (v1.0): https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542847%2FClaude+Certified+Associate+%E2%80%93+Foundations+Exam+Guide.pdf
+- Exam Guide (v1.1): https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf
 
 ---
 

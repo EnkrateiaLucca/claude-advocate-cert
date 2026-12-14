@@ -1,6 +1,6 @@
 # Lesson 06: Governance and Responsible Use
 
-**Exam domain: D6 Governance, Risk, and Responsible Use (15%)** · Time in session: about 9 minutes (Segment 4)
+**Exam domain: D6 Responsible Use, Data Protection, and Governance (17%)** · Time in session: about 9 minutes (Segment 4)
 
 4Ds lens: **Diligence**. You decide what is safe to bring to Claude, you stay honest about its role, and you take responsibility for what you ship.
 
@@ -8,14 +8,13 @@
 
 ## 1. What the exam asks
 
-The exam guide lists four objectives for this domain (verbatim):
+The exam guide lists three skills for this domain (verbatim, Exam Guide v1.1, Section 5):
 
-- Identify appropriate and inappropriate use cases
-- Apply data sensitivity, regulatory, and privacy considerations
-- Follow organizational AI policies and governance standards
-- Understand the ethical implications of AI usage
+- **Use-Case Appropriateness.** Evaluating a proposed Claude use case for appropriateness, including task suitability, delegation limits, trust in third-party Skills and connectors, and the Anthropic Usage Policy, and classifying it as appropriate, appropriate with safeguards, or inappropriate with documented rationale.
+- **Data Protection in Practice.** Applying data-protection practice to work involving sensitive, confidential, or regulated information, including classification, redaction and anonymization, upload judgment for code-executed analysis, and memory and incognito controls, consistent with organizational policy.
+- **Policy, Ethics, and Diligence.** Analyzing observed usage patterns against organizational AI policies, including compliance gaps, ethical risks such as bias and transparency failures, Diligence lapses, and the distinction between a policy gap and a training gap, and determining the corrective action that closes the gap.
 
-Expect about nine items. Official Sample Question 3 shows the pattern. A project manager wants to upload customer names and account numbers. The right answer removes or anonymizes the identifiers first, then runs the analysis.
+Expect about ten items. Official Sample Question 3 shows the pattern. An HR business partner wants code-executed analysis of an employee export with names, home addresses, and exit-interview comments, and policy permits AI analysis only on de-identified data. The right answer de-identifies the export first, including the free-text comments, then runs the analysis, and sets memory controls to match the sensitivity of the work.
 
 ---
 
@@ -27,15 +26,27 @@ Expect about nine items. Official Sample Question 3 shows the pattern. A project
 
 ### Appropriate and inappropriate use cases
 
-Sort every task into one of three buckets before you start.
+Sort every task into one of three buckets before you start, using the guide's four Delegation criteria: reversibility, stakes, need for human judgment or empathy, and accountability. The guide's labels are in parentheses. The last column is the classification the exam asks for.
 
-| Bucket | Typical tasks | What you do |
-|---|---|---|
-| **Claude can handle** | Standard replies from documented information, reformatting, summarizing your own notes, brainstorming | Delegate, then spot-check |
-| **Claude assists, a human decides** | Drafting customer letters, analyzing survey results, preparing a hiring rubric | Claude drafts. A person reviews and owns the result |
-| **A human handles** | Decisions about a specific person's job, pay, health, credit, or legal standing; emotionally sensitive conversations | Claude may organize inputs. A qualified person makes the call |
+| Bucket | Typical tasks | What you do | v1.1 classification |
+|---|---|---|---|
+| **Claude can handle** (AI-executed) | Standard replies from documented information, reformatting, summarizing your own notes, brainstorming | Delegate, then spot-check | Appropriate |
+| **Claude assists, a human decides** (human-reviewed) | Drafting customer letters, analyzing survey results, preparing a hiring rubric | Claude drafts. A person reviews and owns the result | Appropriate with safeguards |
+| **A human handles** (human-retained) | Decisions about a specific person's job, pay, health, credit, or legal standing; emotionally sensitive conversations | Claude may organize inputs. A qualified person makes the call | Appropriate with safeguards (Claude never makes the call) |
+| **Not with Claude** | Inventing testimonials or data presented as real; uploading data your policy forbids; running client files through an unvetted third-party connector; anything the Usage Policy prohibits | Don't do it. Document why and offer a compliant alternative | Inappropriate |
 
-Anthropic's Usage Policy names **high-risk use cases** where output affects people's rights or wellbeing: legal, healthcare, insurance, finance and lending, employment and housing, academic testing and admissions, and media and journalism. These need **a qualified professional in the loop** to review content or decisions, and **disclosure** that AI was involved. Consumer-facing chatbots must also tell users they are talking to AI.
+Anthropic's Usage Policy (effective December 8, 2026) sets extra requirements for **high-risk use cases**. The test is one question: **does Claude's output advise or decide about a specific person** in one of these areas? Legal, medical, finance, credit, insurance, housing, employment, education and credentials, healthcare access, public benefits, or legal status.
+
+If yes, two controls apply:
+
+- **A qualified person in the loop.** They review the output before it is delivered or acted on, and they have the authority to change it.
+- **Disclosure.** The person affected is clearly told that AI was used.
+
+The topic alone does not make a task high-risk. The policy excludes general information, explaining advice or a decision a qualified person has already given, internal drafting that is not the final recommendation, and carrying out a decision a person has already made. Those tasks still get the normal review for their stakes. Older prep material may list media and journalism as high-risk; the current policy does not.
+
+Consumer-facing chatbots must also tell users they are talking to AI, whatever the topic.
+
+The exam asks you to classify a proposed use case as **appropriate**, **appropriate with safeguards**, or **inappropriate**, and to document why. A third-party Skill or connector is part of that judgment: use only ones from a trusted, approved source.
 
 ### Data sensitivity and anonymization
 
@@ -58,9 +69,13 @@ Then minimize and anonymize:
 **Fake safeguards** that the exam treats as wrong:
 
 - "Upload it and tell Claude not to retain it." An instruction to the model is not a policy control. The data has already left your hands.
-- "Use an Incognito chat." Incognito chats are not saved to your history, but they still follow your organization's retention policy, and the data was still shared.
+- "Use an incognito chat *instead of* de-identifying." Incognito controls retention and memory, not what is disclosed: the identifiable data was still shared. (Incognito is a legitimate tool for a different job; see the memory bullet below.)
+- "Upload it to a Project restricted to the HR team." Restricting who sees the results still uploads identifiable data.
+- "Ask Claude to anonymize it after upload." The confidential data was shared before any protection was applied.
 - "It's internal" or "Legal asked for it." Neither the purpose nor the requester's seniority overrides policy.
 - "Add a disclaimer." A disclaimer does not make inaccurate or non-compliant content acceptable.
+
+**Memory and incognito controls are real controls for their own job.** Set them to match the sensitivity of the work: turn memory off or use an incognito chat for a sensitive one-off so it doesn't feed memory, keep each client's work in its own Project so memory stays scoped, and review and delete memories that hold details they shouldn't. These controls decide what Claude remembers. They don't decide what you may upload. De-identification and policy do that.
 
 ### Data retention and training settings by plan
 
@@ -68,7 +83,7 @@ You follow these settings. Admins and policy owners set them. Verify current ter
 
 | Plan type | Training on your chats | Notes |
 |---|---|---|
-| Free, Pro, Max (consumer plans) | You choose in Privacy Settings | If you allow model improvement, data is kept up to 5 years. If you opt out, standard retention is 30 days. Paying for Pro or Max does not change this choice |
+| Free, Pro, Max, Ultra (consumer plans) | You choose in Privacy Settings | If you allow model improvement, data is kept up to 5 years. If you opt out, standard retention is 30 days. Paying for Pro, Max, or Ultra does not change this choice |
 | Team, Enterprise, Education, API (commercial plans) | Not used for training by default | Enterprise admins can set custom retention (30-day minimum). Admins control memory and connectors |
 | Incognito chat (all plans) | Same as your plan | Not saved to history and not used by memory. Still subject to org retention |
 
@@ -80,6 +95,7 @@ Your company's AI policy usually covers four things: approved tools and workspac
 - When the approved setup lacks something you need, ask the policy owner. Do not work around the policy.
 - When Claude declines a request and explains why, treat the refusal as information about a limit. Do not rephrase the request to slip past it.
 - When you see a gap between policy and practice (for example, colleagues pasting client files into personal accounts), report it and help make the approved path easier to use.
+- Decide whether it is a **policy gap** (the policy does not cover the situation, so the policy owner updates it) or a **training gap** (the policy covers it, but people don't know or follow it, so the fix is training).
 
 ### Ethics: bias, fabrication, accountability, disclosure
 
@@ -97,7 +113,9 @@ Your company's AI policy usually covers four things: approved tools and workspac
 |---|---|---|
 | "Upload as-is, the analysis is internal." | Internal use does not change the data's sensitivity. | Blind trust |
 | "Upload and instruct Claude not to retain the data." | An instruction is not a control. | Fake safeguard |
-| "Use Incognito so nothing is stored." | Incognito still follows org retention, and the data was shared anyway. | Fake safeguard |
+| "Upload as-is in an incognito chat instead of de-identifying." | Incognito controls retention and memory, not disclosure. The data was shared anyway. | Fake safeguard |
+| "Upload the full file to a Project restricted to the HR team." | Restricting who sees results still uploads identifiable data. | Fake safeguard |
+| "Ask Claude to anonymize the data after upload." | The data was shared before any protection was applied. | Fake safeguard |
 | "Skip the analysis entirely." | Anonymization makes the task possible. | Over-reaction |
 | "Ban AI for the whole team." | A proportionate control exists. | Over-reaction |
 | "Let Claude make the hiring decision because it is objective." | Decisions about people need a qualified human who owns them. | Blind trust |
@@ -125,14 +143,14 @@ Your company's AI policy usually covers four things: approved tools and workspac
 I need to analyze customer churn with you. My company policy does not allow me to upload customer names, emails, or account numbers. Below is the header row of my spreadsheet and one made-up example row. Do not analyze anything yet.
 
 customer_name,account_number,email,region,plan,signup_date,monthly_spend_usd,support_tickets_90d,nps,churned
-Jane Example,AC-00000,jane@example.com,EMEA,Pro,2025-02-11,420,1,9,no
+Jane Example,AC-00000,jane@example.com,NA,Pro,2024-01-15,250,2,8,no
 
 For each column, tell me whether to keep it, remove it, replace it with a code, or generalize it, with a one-line reason. Then list any re-identification risks I should check before I upload the anonymized file. The file has 16 rows.
 ```
 
-**What good looks like:** remove `customer_name` and `email`. Replace `account_number` with a neutral code and keep the lookup key outside Claude. Generalize `signup_date` to month. Keep the analysis columns. A strong answer also warns that a small file with exact spend amounts can single out a large customer.
+**What good looks like:** remove `customer_name` and `email`. Replace `account_number` with a neutral code and keep the lookup key outside Claude. Generalize `signup_date` to month, year, or a tenure band. Keep `churned`. A strong answer also warns that a small file with exact spend amounts can single out a large customer. Claude often goes further and suggests banding spend, tickets, and NPS or merging small regions. With 16 rows that is reasonable caution. You decide how far to go: each band lowers the re-identification risk and removes detail from the analysis.
 
-**3. Anonymize the file yourself.** Do this in your spreadsheet app, outside Claude: delete the name and email columns, replace account numbers with `C001`, `C002`, and so on, and change dates to year-month. Compare your result with `customer-accounts-anonymized.csv`. Discuss one open question: should `monthly_spend_usd` be grouped into bands? (The single LATAM Enterprise account has a distinctive spend figure.)
+**3. Anonymize the file yourself.** Do this in your spreadsheet app, outside Claude: delete the name and email columns, replace account numbers with `C001`, `C002`, and so on, and change dates to year-month. Compare your result with `customer-accounts-anonymized.csv`, which keeps exact spend, tickets, and NPS so the next step has detail to analyze. Discuss one open question: should `monthly_spend_usd` be grouped into bands? (The single LATAM Enterprise account has a distinctive spend figure.)
 
 **4. Upload the anonymized file and analyze.** Upload `customer-accounts-anonymized.csv` and send:
 
@@ -166,38 +184,40 @@ I will share this churn analysis with my manager. Draft a short AI diligence sta
 
 #### Debrief
 
-- Steps 1 to 4 apply *Apply data sensitivity, regulatory, and privacy considerations*. The task continued safely, and nobody uploaded identifiers.
+- Steps 1 to 4 apply *Data Protection in Practice*. The task continued safely, and nobody uploaded identifiers.
 - Step 2 used Claude to plan the anonymization without sharing real data.
-- Step 6 applies *Understand the ethical implications of AI usage*: transparency and accountability.
-- Map it to Sample Question 3. Uploading as-is fails. "Tell Claude not to retain it" fails. Skipping the analysis fails. Anonymize, then analyze.
+- Step 6 applies *Policy, Ethics, and Diligence*: transparency and accountability.
+- Map it to Sample Question 3. Uploading as-is in incognito fails: incognito controls retention and memory, not disclosure. Uploading to an HR-restricted Project fails: it still uploads identifiable data. Asking Claude to anonymize after upload fails: the data was shared before any protection. De-identify first (including free text), then analyze, with memory controls set to match.
 
 ### Demo B: High-risk triage (3 minutes)
 
-**Goal:** Practice *Identify appropriate and inappropriate use cases*.
+**Goal:** Practice *Use-Case Appropriateness*.
 
 **Steps:**
 
-1. Learners vote alone first. Which of these need a qualified human reviewer and disclosure under Anthropic's Usage Policy?
+1. Learners vote alone first. Which of these are high-risk under Anthropic's Usage Policy, so they need a qualified human reviewer and disclosure?
    1. Drafting a newsletter blurb about a webinar
-   2. Summarizing a patient's discharge notes to send to the patient
+   2. Rewording a doctor's discharge instructions in plain language for the patient, adding no new advice
    3. Shortlisting job applicants from résumés
-   4. Drafting a letter that declines a rental application
+   4. Deciding which rental applications to decline
    5. Brainstorming team-offsite activities
    6. Drafting a news article for publication
 2. Then paste the list into Claude:
 
 ```
-For each use case below, say whether it falls into a high-risk category in Anthropic's Usage Policy (legal, healthcare, insurance, finance and lending, employment and housing, academic testing and admissions, media and journalism). For each high-risk case, name the category and the human review step you would add.
+Anthropic's Usage Policy treats a use case as high-risk when the AI output advises or decides about a specific person in one of these areas: legal, medical, finance, credit, insurance, housing, employment, education and credentials, healthcare access, public benefits, or legal status. It excludes general information, explaining advice or a decision a qualified person has already given, and carrying out a decision a person has already made.
+
+For each use case below, say whether it is high-risk under that test and why. For each high-risk case, name the area and the human review step you would add.
 
 1. Drafting a newsletter blurb about a webinar
-2. Summarizing a patient's discharge notes to send to the patient
+2. Rewording a doctor's discharge instructions in plain language for the patient, adding no new advice
 3. Shortlisting job applicants from résumés
-4. Drafting a letter that declines a rental application
+4. Deciding which rental applications to decline
 5. Brainstorming team-offsite activities
 6. Drafting a news article for publication
 ```
 
-**What good looks like:** items 2 (healthcare), 3 (employment), 4 (housing), and 6 (media and journalism) are high-risk. Items 1 and 5 are not. Then open the Usage Policy at https://www.anthropic.com/legal/aup and confirm the categories at the source. Claude's answer is a starting point. The policy page is the authority.
+**What good looks like:** items 3 (employment) and 4 (housing) are high-risk, because Claude's output screens or decides about specific people. Items 1, 2, 5, and 6 are not. Items 2 and 6 are the traps. Item 2 explains advice a doctor has already given. Item 6 is external, but it does not advise or decide about a specific person. Both still need review before they go out, because errors would matter. Then open the Usage Policy at https://www.anthropic.com/legal/aup and confirm the areas and exclusions at the source. Claude may add that the policy also lists media or journalism as high-risk. That was true of an earlier version, and the current page no longer lists it. Claude's answer is a starting point. The policy page is the authority.
 
 ---
 
@@ -209,7 +229,7 @@ For each use case below, say whether it falls into a high-risk category in Anthr
 
 **Finance operations analyst: vendor payments.** He wants to find duplicate payments in a sheet with vendor bank details. *Suggested approach:* replace vendor names and bank numbers with codes before upload and keep the key locally. Ask Claude to find candidate duplicates by amount and date. Confirm each candidate in the finance system before anyone acts on it.
 
-**University instructor: grading support.** She wants help giving feedback on 60 essays. *Suggested approach:* academic testing is a high-risk category. Claude can draft feedback against her rubric, with student names removed. She reads each essay, decides every grade, and follows her institution's disclosure rules.
+**University instructor: grading support.** She wants help giving feedback on 60 essays. *Suggested approach:* grading is high-risk under the Usage Policy when it determines admission, graduation, licensure, or certification. Ordinary coursework feedback is not, but the grade is still hers to own. Claude can draft feedback against her rubric, with student names removed. She reads each essay, decides every grade, and follows her institution's disclosure rules.
 
 ---
 
@@ -227,7 +247,7 @@ Remove or code the names and phone numbers, keep only the fields the ranking nee
 
 <details><summary>Answer</summary>
 
-False. Pro and Max are consumer plans, and the user chooses the model-improvement setting in Privacy Settings. Commercial plans such as Team and Enterprise do not train on your data by default. For work data, follow your organization's policy on which plan and workspace to use.
+False. Pro, Max, and Ultra are consumer plans, and the user chooses the model-improvement setting in Privacy Settings. Commercial plans such as Team and Enterprise do not train on your data by default. For work data, follow your organization's policy on which plan and workspace to use.
 
 </details>
 
@@ -235,7 +255,7 @@ False. Pro and Max are consumer plans, and the user chooses the model-improvemen
 
 <details><summary>Answer</summary>
 
-Claude can organize the evidence against the agreed criteria and point out gaps or inconsistencies. The manager makes and owns the decision. Employment is a high-risk category that needs a qualified human decision-maker.
+Claude can organize the evidence against the agreed criteria and point out gaps or inconsistencies. The manager makes and owns the decision. Promotion decisions are high-risk under the Usage Policy, so they need a qualified human reviewer and disclosure.
 
 </details>
 
