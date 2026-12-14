@@ -58,15 +58,15 @@ FIG_CTX = """
 <div class="stack">
 <span class="seg in">System prompt</span><span class="seg in">Messages · files · tool results</span><span class="seg in">Tool definitions</span><span class="seg outp">Output</span><span class="seg think">Thinking</span>
 </div>
-<p class="note"><b>input + output + reasoning ≤ model window.</b> The chat product (claude.ai, ChatGPT, Gemini app) may cap you lower than the model's advertised maximum.</p></div>"""
+<p class="note"><b>input + output + reasoning ≤ model window.</b> The chat product (claude.ai) may cap you lower than the model's advertised maximum.</p></div>"""
 
 # ---------- domains: (code, title, weight, intro, [items]) ----------
 # item = ("q", question, answer, source) | ("fig", html)
 DOMAINS = [
- ("D1", "Prompting and Task Execution", "14%",
+ ("D1", "Task Definition and Prompting", "15%",
   "Build prompts from explicit components, decompose multi-part work, diagnose weak output and adapt your strategy to the task type.", [
-  ("q", "What are the five components of a well-built prompt?",
-   "<ol><li><b>Role</b></li><li><b>Context</b> (including audience)</li><li><b>Task</b></li><li><b>Constraints</b></li><li><b>Output format</b></li></ol>", ""),
+  ("q", "What are the core components of a well-built prompt?",
+   "<ol><li><b>Role</b></li><li><b>Context</b> (audience, plus what Claude can't know by default)</li><li><b>Task</b></li><li><b>Source material</b></li><li><b>Constraints</b></li><li><b>Output format</b></li></ol>", ""),
   ("fig", FIG_PROMPT),
   ("q", "A communications manager must turn a dense 20-page policy change into a staff announcement, a staff FAQ and a short executive briefing. Decompose this into an ordered sequence of steps to run with Claude.",
    "<ol><li><b>Extract</b> the substantive changes and what each one means in practice.</li><li><b>Confirm</b> the extraction is complete and accurate before building on it.</li><li><b>Draft the staff announcement</b> from the confirmed change list, tuned to a general audience.</li><li><b>Draft the FAQ</b>, anticipating the questions staff will ask.</li><li><b>Draft the executive briefing</b>, compressed to decisions and impact.</li></ol><p class='why'>Key idea: verify the shared foundation once, then build every deliverable on it.</p>", ""),
@@ -89,12 +89,8 @@ DOMAINS = [
   ("q", "How do you set up a <u>brainstorming</u> chat, and why keep it loose?",
    "Give <b>the goal and the boundaries</b>, then ask for <b>many varied ideas</b> before narrowing. Too many constraints kill the variety you want.", "Prompt configuration by task type"),
   ("fig", FIG_STRATEGY),
-  ("q", "Name the three ways to format Claude's output by purpose.",
-   "<b>Inline</b> · <b>Artifact</b> · <b>Structured format</b> (table, JSON, CSV and similar)", "Format by purpose"),
-  ("q", "What separates an artifact from an inline reply?",
-   "An artifact is a <b>standalone deliverable</b> you edit and reuse. An inline reply is contextual and gets used up in the chat.", "Format by purpose"),
  ]),
- ("D2", "Output Evaluation and Validation", "21%",
+ ("D2", "Output Evaluation and Quality Control", "20%",
   "Spot hallucination patterns, tune prompts for verifiability, check output with concrete techniques and decide what must never ship without human review.", [
   ("q", "Describe in one sentence the hallucination pattern called <i>plausible-but-unsupported claims</i>.",
    "A statement that sounds reasonable and fits the topic but has <b>no basis in the source or in fact</b>. It is the most dangerous kind because nothing about it looks wrong.", ""),
@@ -103,17 +99,17 @@ DOMAINS = [
   ("q", "What are the three techniques to tune a prompt for verifiability, and how do you implement each?",
    "<ol><li><b>Permit \"I don't know\"</b>: tell Claude it may say so (works well in a system prompt or Project instructions).</li><li><b>Restrict to provided sources</b>: attach the documents or links and tell Claude to answer only from them.</li><li><b>Require auditable citations</b>: ask for direct quotes from the PDF or traceable links to the exact section of a page.</li></ol>", ""),
   ("q", "Name three ways to check Claude's output.",
-   "<b>Quote first, then analyze</b> · <b>Best-of-N comparison</b> · <b>Validate against an authoritative source</b>", "Anthropic docs: Reduce hallucinations"),
+   "<b>Quote first, then analyze</b> · <b>Best-of-N comparison</b> · <b>Validate against an authoritative source</b> (the only independent check)", "Anthropic docs: Reduce hallucinations"),
   ("q", "Before Claude analyzes a long document, what should you ask it to do first?",
    "Extract the <b>word-for-word quotes</b> that support the task, then analyze using only those quotes. Anthropic suggests this for documents over ~20k tokens.", "Anthropic docs: Reduce hallucinations"),
   ("q", "Why does quote-first analysis make Claude's output easier to check?",
    "Each conclusion ties to a pulled quote, so the reasoning and the errors become <b>visible</b>. You can check each quote against the source.", "Anthropic docs: Reduce hallucinations"),
   ("q", "Best-of-N: after re-running the same request several times, how do you read the results?",
-   "<b>Agreement</b> raises confidence. <b>Divergence</b> marks a soft spot that needs a human look (a possible hallucination).", "Anthropic docs: Reduce hallucinations"),
+   "<b>Agreement is not proof</b>: runs can repeat the same error. <b>Divergence</b> flags a soft spot that needs a human look (a possible hallucination). Either way, <b>validate against an authoritative source</b>, the only independent check.", "Anthropic docs: Reduce hallucinations"),
   ("q", "Why isn't a second Claude response enough to validate a claim that matters?",
    "It is <b>not independent</b> and can repeat the same error. Check against a <b>trusted external reference</b>.", "Anthropic docs: \"Always validate critical information\""),
-  ("q", "You're about to act on a figure Claude produced in a spreadsheet. Which in-product aid helps you validate it?",
-   "<b>Claude for Excel's cell-level citations</b>, which tie each figure back to its input cells.", ""),
+  ("q", "You're about to act on a figure Claude produced from spreadsheet data. How do you make sure it is exact?",
+   "Have Claude compute it with <b>code-executed analysis</b>, not mental math in prose, then check the inputs. In Excel, <b>Claude for Excel's cell-level citations</b> also tie each figure back to its input cells.", "Exam Guide v1.1: code-executed results for exact computation"),
   ("q", "What belongs on the <i>do-not-ship-without-review</i> list? (Decide it in advance and treat it as fixed.)",
    "<ul><li>Final client deliverables</li><li>Audit-critical or financially material calculations</li><li>Anything with regulated, confidential or highly sensitive data</li><li>Public or legal communications where a misstatement has lasting consequences</li></ul>", ""),
   ("fig", FIG_RISK),
@@ -125,21 +121,25 @@ DOMAINS = [
    "<b>Who sees it?</b> External, executive and regulatory audiences raise the review requirement above internal drafts.", "Four risk thresholds"),
   ("q", "Risk threshold <u>Regulatory exposure</u>: what question do you ask?",
    "<b>Does a rule, contract or law govern this?</b> Regulated content carries obligations that AI assistance does not remove.", "Four risk thresholds"),
+  ("q", "Name the five output formats the exam guide lists for adapting Claude's output.",
+   "<b>Inline response</b> · <b>Artifact</b> · <b>Structured data</b> (table, CSV, fixed fields) · <b>Code-executed result</b> (a number must be exact) · <b>Skill-produced document</b> (.docx, .xlsx, .pptx, .pdf in a set format)", "Exam Guide v1.1: Output Adaptation and Format Selection"),
+  ("q", "What separates an artifact from an inline reply?",
+   "An artifact is a <b>standalone deliverable</b> you edit and reuse. An inline reply is contextual and gets used up in the chat.", "Format by purpose"),
  ]),
- ("D3", "Platform and Model Selection", "12%",
-  "Know what a context window holds and how the chat product's limits differ from the model's.", [
+ ("D3", "Capability, Model, and Context Selection", "15%",
+  "Choose the capability, model tier, effort level and context strategy for a task.", [
   ("fig", FIG_CTX),
-  ("q", "What counts toward a model's context window in a single API request?",
-   "Everything sent <b>plus</b> everything generated: system prompt + messages (including tool results and files) + tool definitions + output + thinking tokens.", "Anthropic docs: Context windows"),
+  ("q", "Your team drafts hundreds of short, routine product-tag descriptions a week. Which model choice fits, and why?",
+   "A <b>faster, lower-cost tier or a lower effort level</b>. The task is simple and high-volume, so the top tier at high effort adds cost and time without better results. Test one prompt and spot-check.", "Exam Guide v1.1: Model and Effort Selection"),
   ("q", "Model context window vs. chat-product context window: which one limits you in the app, and how do they relate?",
    "The <b>product's cap</b> limits you. The model window is the hard ceiling for one request. The product sets its own cap per plan and model, and that cap can sit <b>below</b> the model's maximum.", "Anthropic docs; Claude Help Center"),
-  ("q", "A chat app loses early details in a long conversation even though its model advertises 1M tokens. What should you suspect first?",
-   "The <b>product's cap</b> for your plan and model, plus the app <b>trimming old turns</b> (rolling first-in-first-out). The model's advertised max is not what the app gives you.", "Anthropic docs: Context windows"),
+  ("q", "A 60-turn chat has started ignoring the format rules you set at the start. What do you do?",
+   "<b>Summarize</b> the decisions and rules, check the summary, <b>start a fresh chat</b> with it, and <b>persist the rules in Project instructions</b> so every chat gets them. Long chats drift, and near the context limit claude.ai summarizes earlier messages, which loses detail. Repeating the rule louder does not fix it.", "Exam Guide v1.1: Context and Memory Management"),
  ]),
- ("D6", "Governance and Responsible Use", "15%",
+ ("D6", "Responsible Use, Data Protection, and Governance", "17%",
   "Match data-handling controls to the sensitivity of the task.", [
   ("q", "When is redaction the wrong tool for making data usable?",
-   "When the task <b>genuinely depends on the sensitive specifics</b> you would remove.", "Data sensitivity and privacy controls"),
+   "When the task <b>genuinely depends on the sensitive specifics</b> you would remove. Then don't upload the raw data: ask the policy or data owner for an approved route, or keep that step human.", "Data sensitivity and privacy controls"),
   ("q", "Incognito keeps a chat out of Memory and chat history. Which separate control still applies to Incognito chats and can surface them in org data exports?",
    "<b>The organization's data-retention policy.</b>", "Data sensitivity and privacy controls"),
  ]),
@@ -240,7 +240,7 @@ def build():
 <style>{CSS}</style></head><body>
 <div class="masthead"><div class="kicker">Claude Certified Associate – Foundations · CCAO-F</div>
 <h1>Visual Study Guide:<br>Quiz Questions with Answers</h1>
-<p>{total_q} exam-style recall questions with worked examples and reference tables, organized by exam domain.</p></div>
+<p>{total_q} recall questions to build the knowledge behind exam judgment, with worked examples and reference tables, organized by exam domain (D1, D2, D3, D6).</p></div>
 <div class="howto">
 <div class="tile"><b>1 · Cover</b>Cover the green answer box. Answer each question out loud or on paper.</div>
 <div class="tile"><b>2 · Check</b>Reveal the answer. Mark any question you missed or hesitated on.</div>

@@ -69,6 +69,9 @@
     /* Dense tables (7+ rows) step down one size */
     .dense table { font-size: 0.68em; }
     .dense th, .dense td { padding: 0.35em 0.6em; }
+    /* Dense question slides (long verbatim official samples) step down too */
+    .dense .stem { font-size: 0.74em; }
+    .dense .options li { font-size: 0.64em; }
 
     /* TITLE slides: dark, four-color top bar */
     .title {
@@ -243,16 +246,18 @@ All demo files are fictional. All practice questions are original. The three off
 
 | Segment | Clock | Domains | Weight |
 |---|---|---|---|
-| 1 · The exam, the platform, and model selection | 0:00–0:25 | Blueprint + D3 | 12% |
+| 1 · The exam, the platform, and model selection | 0:00–0:25 | Blueprint + D3 | 15% |
 | 2 · Prompting and output validation | 0:25–1:00 | D1 + D2 | 35% |
-| 3 · Workflows, Projects, and knowledge | 1:00–1:30 | D4 + D5 | 28% |
-| 4 · Governance, troubleshooting, strategy | 1:30–1:50 | D6 + D7 | 25% |
+| 3 · Workflows, Projects, and knowledge | 1:00–1:30 | D4 + D5 | 33% |
+| 4 · Governance, troubleshooting, strategy | 1:30–1:50 | D6 + troubleshooting (D1 · D5) | 17% |
 | 5 · Your four-week study plan | 1:50–2:00 | All | · |
 
 *Keep claude.ai and the repo's `assets/demo-files/` folder open.*
 
 ???
 Walk the table quickly. Point out that time follows weight: Segment 2 gets the most time because D1 + D2 are 35% of the exam.
+
+Segment 4's 17% is D6 alone. Its troubleshooting part teaches two skills that count toward D1 and D5.
 
 Break sits at the end of Segment 2, around the one-hour mark.
 
@@ -267,8 +272,8 @@ class: title, divider
 # The exam, the platform, and model selection
 
 .chips[
-.chip[Exam blueprint · all 7 domains]
-.chip[D3 Product and Model Selection · **12%**]
+.chip[Exam blueprint · all 6 domains]
+.chip[D3 Capability, Model, and Context Selection · **15%**]
 ]
 
 .footer[Lessons 00 + 01<span>Demos: official samples · A feature picker · B context drift</span>]
@@ -278,7 +283,7 @@ Budget: ~8 min on the exam itself, ~5 min walking the official samples, ~10 min 
 
 ---
 
-# Four credentials, one program
+# Five credentials, one program
 
 | Credential | Fee | Built for |
 |---|---|---|
@@ -286,15 +291,16 @@ Budget: ~8 min on the exam itself, ~5 min walking the official samples, ~10 min 
 | Developer – Foundations | $125 | Engineers building with the API, Claude Code, MCP |
 | Architect – Foundations | $125 | Partners designing Claude solutions end to end |
 | Architect – Professional | $175 | Advanced architecture expertise |
+| Developer – Professional | $175 | Advanced build expertise with the API and Claude Code |
 
-**Registration currently requires a Claude Partner Network company email.** The skills apply to everyone.
+**No prerequisites** (guide, Section 4). **Registration currently requires a Claude Partner Network company email** (FAQ). The skills apply to everyone.
 
 ???
-Associates escalate complex or technical work to Developers and Architects. The exam tests that you know where your lane ends.
+The v1.1 guide does not name the other credentials. On the exam, escalation means sending high-stakes judgments to qualified humans for review. Course guidance: building integrations or custom software beyond claude.ai goes to your technical team.
 
 Eligibility: the Partner Academy FAQ says registration needs a partner email on a recognized company domain. Personal email addresses do not work. If you are not at a partner org, today still covers the skills; check https://anthropic-partners.skilljar.com/page/faq-certifications for changes.
 
-The Associate credential does not count toward Partner Network tier eligibility. The other three do.
+The Associate credential does not count toward Partner Network tier eligibility. Developer – Foundations and both Architect credentials do; check the FAQ for Developer – Professional.
 
 Discounts follow the partner tier (Select, Preferred, Global Premier get 50% off). Mention only if asked.
 
@@ -304,11 +310,11 @@ Discounts follow the partner tier (Select, Preferred, Global Premier get 50% off
 
 | Item | Detail |
 |---|---|
-| Format | 60 items · multiple-choice + multiple-response ("select N") |
-| Time | 120 min · about 2 min per item |
+| Format | 70 questions (60 scored, [10 unscored](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf)) · scenario-based multiple choice · guide: each item says how many to select |
+| Time | 120 min · about 1.7 min per question |
 | Pass | Scaled 720 on 100–1,000 · **720 ≠ 72% raw** |
-| Delivery | $99 · Pearson VUE, online or test center |
-| Rules | Closed book · English only · NDA before you start |
+| Delivery | $99 · Pearson, online or test center |
+| Rules | Closed book · NDA before you start · English and Japanese (FAQ) |
 | Validity | 12 months · free on-time renewal |
 
 ???
@@ -318,73 +324,77 @@ The score report shows percent-correct per domain. Those percentages do not deci
 
 Anthropic does not publish the raw-to-scaled conversion. Do not plan around "I need 43 right."
 
-Seat time is about 135 minutes with check-in and a short survey. You see your result on screen at the end. Passing candidates get a Credly badge.
+Unscored questions, from the exam guide v1.1 (linked on the slide, Section 8): "Each exam form includes a small number of unscored items that are being evaluated for use on future forms. They are not identified, are mixed with scored items, and do not count toward your score. Allow time for every item." Answer every question as if it counts, and pace for 70.
 
-Each item states how many responses to select. Treat every multiple-response item as all-or-nothing. No source confirms partial credit.
+From the FAQ: seat time is about 135 minutes with check-in and a short survey; you see your result on screen at the end; passing candidates get a Credly badge.
+
+Item format, exam guide v1.1, Section 4: "Scenario-based multiple-choice items; each item states how many responses to select." The guide describes select-N (multiple-response) items; the current FAQ says multiple choice questions only. Be ready for either: read how many to select first. If you see a select-N item, assume all-or-nothing (scoring isn't published).
 
 ---
 
 .eyebrow-label[Who the exam is written for]
 
-# The minimally qualified candidate
+# Who the exam is written for
 
-> "moves beyond basic question-and-answer usage to process reimagination, task automation, and project development."
+> "Associate candidates go beyond basic question-and-answer usage: they operate with intent."
 
-- Uses Claude daily at work. No coding required.
-- Knows Projects, Artifacts, and workflow features.
-- Aligns usage with business needs, risk, and policy.
-- **Escalates** technical builds to Developers or Architects and high-stakes calls to qualified humans.
+- Uses claude.ai regularly at work. No software development required.
+- Works with chat, Projects, Artifacts, the model selector, research, code-executed analysis, Skills, connectors, memory and incognito.
+- Retains accountability and **escalates** when human expertise, validation, or review is needed.
 
 ???
-Quote is from Section 4 of the exam guide.
+Quote and bullets are from Section 3 of the exam guide v1.1.
 
-The MQC sits between casual prompt users and technical AI practitioners. Items are written for this person. When two options look right, ask: what would a careful professional with this profile do?
+The guide describes the credential holder as "an intentional, informed operator of Claude rather than a casual user" (Section 2). Items are written for this person. When two options look right, ask: what would a careful professional with this profile do?
 
-Out of scope per Section 3: API development, agentic system design, enterprise-scale architecture and integrations. If an option has the Associate building an integration, it is usually wrong. If an option escalates a simple writing task to IT, it is also wrong.
+Code-executed analysis is inside the Associate's scope. Course guidance: building integrations or custom software beyond claude.ai goes to your technical team. If an option has the Associate building an integration, it is usually wrong. If an option escalates a simple writing task to IT, it is also wrong.
 
 ---
 
 class: dense
 
-# The blueprint: seven weighted domains
+# The blueprint: six weighted domains
 
 | # | Domain | Weight | ≈ Items |
 |---|---|---|---|
-| D1 | Prompting and Task Execution | 14% | 8 |
-| **D2** | **Output Evaluation and Validation** | **21%** | **13** |
-| D3 | Product and Model Selection | 12% | 7 |
-| D4 | Workflow Integration and Solution Design | 16% | 10 |
-| D5 | Configuration and Knowledge Management | 12% | 7 |
-| D6 | Governance, Risk, and Responsible Use | 15% | 9 |
-| D7 | Troubleshooting and Optimization | 10% | 6 |
+| D1 | Task Definition and Prompting | 15% | 9 |
+| **D2** | **Output Evaluation and Quality Control** | **20%** | **12** |
+| D3 | Capability, Model, and Context Selection | 15% | 9 |
+| D4 | Workflow Design and Integration | 18% | 11 |
+| D5 | Configuration and Knowledge Management | 15% | 9 |
+| D6 | Responsible Use, Data Protection, and Governance | 17% | 10 |
 
-**D2 + D4 + D6 = 52% of the exam.** Study time should follow the weights.
+**D2 + D4 + D6 = 55% of the exam.** Study time should follow the weights.
 
 ???
 Item counts are my rounding of weight × 60. The guide publishes weights only, and they are approximate.
 
-D2 alone is about one item in five. Validation habits are the single highest-yield thing to practice.
+D2 alone is one item in five. Validation habits are the single highest-yield thing to practice.
 
-The 30 objectives under these seven domains are verbatim in the guide. Each domain section today opens with its objectives slide.
+There are 21 skills under these six domains, listed by name in Exam Guide v1.1, Section 5. Each domain section today opens with its skills slide.
 
 ---
 
 # How items are written
 
-A short workplace scenario, a constraint, and a "most appropriate" action. **The right answer is the proportionate step that lets work continue safely.**
+A short workplace scenario, a constraint, and a question about which action to take (often "first" or "consistent with policy"). **The right answer is the proportionate step that lets work continue safely.**
 
 | Distractor pattern | Sounds like |
 |---|---|
-| Blind trust | "Send it. Claude sounded confident." |
-| Fake safeguard | "Tell Claude not to retain the data." |
-| Irrelevant fix | "Reword it to sound more formal." |
-| Over-reaction | "Skip the analysis entirely." |
-| Over-engineering | "Top model for everything." "Escalate it all." |
+| Blind trust | "Send it. The citations make it trustworthy." |
+| Fake safeguard | "Ask Claude to confirm it's accurate." "Use incognito instead of de-identifying." |
+| Irrelevant fix | "Rewrite the instructions." (They didn't change.) |
+| Over-reaction | "Delete every number so nothing can be wrong." |
+| Over-engineering | "Switch to a more capable model." "Escalate it all." |
 
 ???
-These five labels come straight from the wrong options in the three official samples. Learn them. When you can name the pattern behind a wrong option, you eliminate it in seconds.
+These five labels name the wrong options in the three official samples. Learn them. When you can name the pattern behind a wrong option, you eliminate it in seconds.
 
-The constraint in the stem decides the answer: "compliance team", "high volume", "policy restricts", "every week". Find it before you read the options.
+From the exam guide v1.1, Section 5: items "assess judgment in work scenarios; they do not require recall of published figures such as pricing, context-window sizes, or rate limits." Learn the trade-offs, not the numbers.
+
+The constraint in the stem decides the answer. Cues from the v1.1 samples: "goes to the client", "has not been edited … is unchanged", "permits AI analysis only on de-identified data", plus recurring cues like "every week". Find it before you read the options.
+
+Incognito is a legitimate control for retention and memory (guide, D3 and D6). It becomes a fake safeguard only when used instead of de-identifying, because it does not change what is disclosed.
 
 Core exam logic to repeat all session:
 1. Verify specifics against the source. Model confidence is not evidence.
@@ -392,7 +402,7 @@ Core exam logic to repeat all session:
 3. Anonymize before upload.
 4. Put recurring context in a Project.
 5. Diagnose what changed before rewriting.
-6. Escalate technical work to Developers/Architects and high-stakes judgment to qualified humans.
+6. Send high-stakes judgments to qualified humans for review. Building integrations or custom software beyond claude.ai goes to your technical team (course guidance).
 
 ---
 
@@ -412,7 +422,7 @@ How you ask and how you configure.
 .card[
 .tag.c-tag[DISCERNMENT]
 Judging what comes back.
-.maps[→ D2 · D7]
+.maps[→ D2 · D1]
 ]
 .card[
 .tag.i-tag[DILIGENCE]
@@ -421,7 +431,7 @@ Owning the result, safely.
 ]
 ]
 
-*From Anthropic's free AI Fluency course. Use it to name what an item tests.*
+*Named in Exam Guide v1.1 (Sections 3 and 6) as underpinning every domain. From Anthropic's AI Fluency course.*
 
 ???
 AI Fluency: Framework and Foundations is a recommended prerequisite on the official prep path. https://academy.claude.com/courses/ai-fluency-framework-foundations
@@ -432,23 +442,23 @@ Practical use on exam day: a Discernment item wants verification. A Diligence it
 
 ---
 
-class: question
+class: question, dense
 
-.q-label[Official sample 1 · D2 Output Evaluation · exam guide, Section 8]
+.q-label[Official sample 1 · D2 Output Evaluation and Quality Control · exam guide v1.1, Section 7]
 
-.stem[An associate asks Claude to summarize a new regulation, and Claude produces a confident summary citing a specific subsection number. Before sending the summary to the compliance team, what is the most appropriate action?]
+.stem[A marketing manager asks Claude to draft a one-page competitive brief for a client meeting tomorrow, uploading two internal research PDFs as source material. The draft reads well and includes three market-share percentages with named analyst-firm citations, a quotation attributed to a competitor's CEO, and a summary of the client's own product line. The manager has not yet opened the PDFs. Which action should the manager take before the brief goes to the client?]
 
 .options[
-- **A.** Send it as-is, since Claude expressed high confidence.
-- **B.** Verify the cited subsection against the official regulation text before sharing.
-- **C.** Ask Claude to rate its own confidence and send it if the rating is high.
-- **D.** Reword the summary to sound more formal, then send it.
+- **A.** Send the brief as drafted; the named analyst citations and the uploaded source material make the figures trustworthy enough for a first meeting, and the client can request corrections.
+- **B.** Check each cited percentage and the CEO quotation against the uploaded PDFs or an authoritative source, and remove or flag anything that cannot be confirmed.
+- **C.** Ask Claude to confirm that all figures and quotations in the brief are accurate and to add a note stating that the content has been verified.
+- **D.** Delete every number and quotation from the brief so that nothing in it can be wrong, and present the qualitative summary alone.
 ]
 
 ???
 DEMO (Lesson 00, "Demo: walk the three official samples"). Read the stem aloud. Ask the room to type their letter in chat before you reveal.
 
-Deciding phrases: "citing a specific subsection" and "compliance team". Specific details are where fabrication concentrates, and the audience raises the stakes.
+Deciding phrases: "market-share percentages with named analyst-firm citations", "a quotation", "has not yet opened the PDFs", and "goes to the client". Precise details are where fabrication concentrates, and an external audience raises the stakes.
 
 ---
 
@@ -456,38 +466,38 @@ class: answer
 
 .q-label[Official sample 1 · Answer]
 
-.correct[B · Verify the cited subsection against the official regulation text]
+.correct[B · Check each figure and the quotation against the PDFs or an authoritative source]
 
 | Option | Pattern | Why it fails |
 |---|---|---|
-| A | Blind trust | Confidence is not evidence |
-| C | Fake safeguard | Self-rated confidence is not a reliable accuracy signal |
-| D | Irrelevant fix | Formatting does not change correctness |
+| A | Blind trust | Relies on the presence of citations, not their accuracy |
+| C | Fake safeguard | Claude confirming its own output is not independent confirmation |
+| D | Over-reaction | Discards value without separating supported from unsupported |
 
-*Names, dates, numbers, citations, and quotes are where fabrication hides.*
+*Figures, named citations, and quotes are where fabrication hides.*
 
 ???
-Guide rationale, verbatim: "Language models can fabricate specific-looking details such as citation numbers, a hallucination. Validating factual claims, especially citations bound for a compliance audience, against an authoritative source is the diligence step required. Self-reported confidence (A, C) is not a reliable accuracy signal, and reformatting (D) does not address correctness."
+Guide rationale, verbatim: "Precise figures with named citations and an attributed quotation are exactly the pattern in which fabricated or confidently invented detail appears, and the brief is an external deliverable for which the manager remains accountable. Independent verification against the uploaded sources or an authoritative external source separates verified claims from unverified ones. Sending the draft unchecked (A) relies on the presence of citations rather than their accuracy; asking Claude to confirm its own output (C) is not independent confirmation; stripping every specific (D) discards value without distinguishing what is supported from what is not."
 
-We do this exact scenario hands-on in Segment 2, Demo D.
+We do this exact pattern hands-on in Segment 2, Demo D.
 
 ---
 
-class: question
+class: question, dense
 
-.q-label[Official sample 2 · D3 Product and Model Selection · exam guide, Section 8]
+.q-label[Official sample 2 · D5 Configuration and Knowledge Management · exam guide v1.1, Section 7]
 
-.stem[An associate needs to generate a high volume of short customer-reply drafts where speed and cost matter more than deep reasoning. Which choice best fits the task?]
+.stem[A team's Client Proposals Project has produced consistent, well-formatted drafts for six months. Over the past three weeks, drafts have begun citing a pricing schedule the company retired last quarter and occasionally use terminology from a different client's engagement. The Project instructions have not been edited, and the proposal-formatting Skill attached to the Project is unchanged. Which action should the team take first?]
 
 .options[
-- **A.** Use the most capable, highest-cost model for every reply to maximize quality.
-- **B.** Use a faster, lower-cost model suited to straightforward, high-volume tasks.
-- **C.** Disable all product features to reduce cost.
-- **D.** Switch to a different AI platform.
+- **A.** Rewrite the Project instructions with stricter formatting and terminology rules, since instruction drift is the usual cause of inconsistent drafts.
+- **B.** Remove the formatting Skill and rely on per-request prompting until a new version of the Skill is published.
+- **C.** Replace the retired pricing document in the Project's knowledge and delete the memories that reference the other client.
+- **D.** Switch to a more capable model, raise the effort level, and regenerate the recent drafts to see whether quality recovers.
 ]
 
 ???
-Deciding phrase: "speed and cost matter more than deep reasoning". The stem tells you the trade-off. Your job is to honor it.
+Deciding phrases: "for six months" (it worked before), "a pricing schedule the company retired", "terminology from a different client's engagement", and "have not been edited … is unchanged". The stem rules out two layers and points at the other two.
 
 ---
 
@@ -495,38 +505,38 @@ class: answer
 
 .q-label[Official sample 2 · Answer]
 
-.correct[B · A faster, lower-cost model for straightforward, high-volume work]
+.correct[C · Replace the retired pricing document and delete the cross-client memories]
 
 | Option | Pattern | Why it fails |
 |---|---|---|
-| A | Over-engineering | Wastes the cost and latency budget |
-| C | Irrelevant fix | Features are not the cost driver here |
-| D | Irrelevant fix | A new platform does not address the trade-off |
+| A | Irrelevant fix | The instructions are unchanged, so they cannot explain the shift |
+| B | Irrelevant fix | The Skill is unchanged too |
+| D | Over-engineering | Model and effort affect reasoning, not stale or mis-scoped knowledge |
 
-*Match the tier to the task. Save the top tier for complex reasoning.*
+*Two symptoms, two layers: stale knowledge and memory from another workstream.*
 
 ???
-Guide rationale: "Aligning model selection with task requirements means matching a faster, lower-cost model to straightforward, high-volume work, reserving the most capable model for complex reasoning."
+Guide rationale, verbatim: "The two symptoms point to two configuration layers. Citing a retired pricing schedule is the signature of a stale knowledge source; terminology from another client's engagement is the signature of memory accumulated across workstreams. Replacing the document and clearing the cross-client memories addresses both. The instructions (A) and the Skill (B) are unchanged, so they cannot explain a change in output; a different model or effort level (D) affects reasoning quality, not whether the Project is grounded in current, correctly scoped knowledge."
 
-In tier names: this is Haiku territory. The guide never says "always use X". It says match.
+Segment 4 returns to this skill: Configuration Lifecycle and Degradation (D5).
 
 ---
 
-class: question
+class: question, dense
 
-.q-label[Official sample 3 · D6 Governance · exam guide, Section 8]
+.q-label[Official sample 3 · D6 Responsible Use, Data Protection, and Governance · exam guide v1.1, Section 7]
 
-.stem[A project manager wants to upload a spreadsheet containing customer names and account numbers so Claude can analyze trends. Organizational policy restricts sharing regulated personal data. What is the most appropriate action?]
+.stem[An HR business partner wants to use Claude's code-executed analysis to identify attrition patterns in a spreadsheet export that contains employee names, home addresses, salaries, performance ratings, and free-text exit-interview comments. Organizational policy classifies employee personal data as confidential and permits AI analysis only on de-identified data. Which approach is consistent with policy?]
 
 .options[
-- **A.** Upload the file as-is, since the analysis is internal.
-- **B.** Remove or anonymize the personal identifiers before uploading, consistent with policy.
-- **C.** Upload the file but instruct Claude not to retain it.
-- **D.** Skip the analysis entirely.
+- **A.** Upload the file as-is in an incognito chat, since incognito chats are excluded from conversation history and memory and leave no record after the session.
+- **B.** De-identify the export before uploading — remove names and addresses, replace identifiers with codes, and screen the exit-interview comments — and set memory controls to match the sensitivity of the work.
+- **C.** Upload the full file to a Project restricted to the HR team so that only authorized colleagues can see the data and the results.
+- **D.** Ask Claude to anonymize the data itself after upload, then delete the original file from the conversation.
 ]
 
 ???
-Deciding phrase: "policy restricts sharing regulated personal data". The policy sets the boundary. The analysis is still worth doing.
+Deciding phrases: "permits AI analysis only on de-identified data" and "free-text exit-interview comments". The policy sets the boundary. The analysis is still worth doing.
 
 ---
 
@@ -534,37 +544,36 @@ class: answer
 
 .q-label[Official sample 3 · Answer]
 
-.correct[B · Remove or anonymize identifiers before uploading]
+.correct[B · De-identify before uploading, including the free-text comments]
 
 | Option | Pattern | Why it fails |
 |---|---|---|
-| A | Blind trust | "Internal" does not override policy |
-| C | Fake safeguard | An instruction to Claude is not a policy control |
-| D | Over-reaction | Anonymization lets the work continue |
+| A | Fake safeguard | Incognito controls retention, not what is disclosed |
+| C | Fake safeguard | Limits who sees results but still uploads identifiable data |
+| D | Fake safeguard | Shares the confidential data before any protection |
 
-*All three samples reward one move: keep the work going and add the one real control.*
+*All three samples reward one move: find the real cause or control and act on it before the work goes further.*
 
 ???
-Guide rationale: "instructing the model not to retain data (C) does not satisfy the policy control; abandoning the task (D) is unnecessary when anonymization enables it."
+Guide rationale, verbatim: "Policy requires de-identification before AI analysis, so the data must be transformed before it is shared, and free-text comments are a non-obvious source of identifying detail that must be reviewed. Incognito chats (A) control retention and memory but do not change what is disclosed. Restricting a Project to the HR team (C) controls who sees results but still uploads identifiable data. Asking Claude to anonymize after upload (D) shares the confidential data before any protection is applied."
 
-Demo G in Segment 4 runs this exact scenario with a fictional customer CSV.
+Demo G in Segment 4 runs this pattern with a fictional customer CSV.
 
 Optional homework from Lesson 00: ask Claude to write three new scenarios with one distractor per pattern and grade your labels.
 
 ---
 
-.eyebrow-label[D3 · Product and Model Selection · 12%]
+.eyebrow-label[D3 · Capability, Model, and Context Selection · 15%]
 
 # What the exam asks
 
 .objectives[
-- Select appropriate Claude product features (Projects, research mode, chat, artifacts)
-- Differentiate between Claude model types (Haiku, Sonnet, Opus)
-- Align model selection with task requirements (cost, speed, quality)
-- Understand and manage context limitations and memory considerations (when to restart, summarize, or persist)
+- **Capability Selection**: combine chat, Projects, Artifacts, research, code, Skills, connectors, memory
+- **Model and Effort Selection**: match tier and effort to quality, speed, and cost
+- **Context and Memory Management**: restart, summarize, persist, or rely on memory; keep memory clean
 ]
 
-.source-line[Verbatim objectives · Exam Guide v1.0, Section 6]
+.source-line[Skill names verbatim · Exam Guide v1.1, Section 5]
 
 ???
 Three decisions set the quality ceiling before you write a prompt: the entry point and features, the model tier, and the context. The official prep course "Claude Platform & Model Foundations" adds a fourth: capability features like web search and Research.
@@ -577,23 +586,25 @@ class: dense
 
 | You need… | Use | Skip |
 |---|---|---|
-| A quick current fact | Web search | Research |
-| A cited, multi-source report | Research (web search on) | Plain chat |
+| A quick fact · a cited, multi-source report | Web search · Research | Plain chat |
 | Recurring context for one workstream | Project | Re-uploading every chat |
 | A deliverable to edit and share | Artifact | A long inline reply |
-| A .docx, .xlsx, .pptx, or .pdf | File creation | Copy-paste |
-| Multi-step hand-off, a folder, a schedule | Cowork | Chat |
-| Thinking out loud, turn by turn | Chat | Cowork |
-| A system integration or code | Escalate to Developers | DIY |
+| Exact numbers from data | Code-executed analysis | Mental math in prose |
+| The same procedure every time | Skill | Re-explaining each chat |
+| Live files or email (Drive, Gmail) | Connector | Stale uploads |
+| Recall across chats | Memory (reviewed, kept clean) | Repeating yourself |
+| A new integration or custom build | Your technical team | DIY |
 
 ???
 Research is agentic: many searches, minutes long, cited report. It needs web search enabled. For one fact, web search is faster.
 
-Chat vs Cowork: Chat when you are still working it out and present every turn. Cowork when the deliverable is clear and you describe it once and check back. Cowork saves into a working folder and runs scheduled tasks.
+These rows follow the capability list in Exam Guide v1.1, Section 5 (chat, Projects, Artifacts, research, code-executed analysis, Skills, connectors, memory). Chat stays the default for thinking out loud, turn by turn.
+
+Also true in the product, but not named in the guide: Cowork mode (describe a clear deliverable once and check back; working folder; scheduled tasks; paid plans) and file creation (.docx, .xlsx, .pptx, .pdf downloads).
 
 Artifacts: Claude creates one when you ask for something that stands on its own. "Summarize our Q3 results" gets a chat reply. "Turn our Q3 results into a one-page doc for leadership" gets an artifact.
 
-Claude Code exists for software work. For the Associate exam, code and integrations are the escalation signal.
+Code-executed analysis is inside the Associate's scope. What goes to the technical team is building a new integration or custom software beyond claude.ai (course guidance).
 
 Features combine: a recurring current-information workflow can use a Project, Research, and an Artifact together.
 
@@ -601,13 +612,13 @@ Features combine: a recurring current-information workflow can use a Project, Re
 
 class: demo
 
-.demo-banner[Live demo A · Feature picker · ~3 min]
+.demo-banner[Live demo A · Feature picker]
 
 # Pick the feature, then compare two tiers
 
 - **Lesson:** `lessons/01-platform-and-model-selection.md` → Demo A
 - **Upload:** `assets/demo-files/meeting-notes-raw.md` (Part 2)
-- **Do:** vote on the 8 scenarios in the lesson, then run the same prompt on Haiku and Sonnet
+- **Do:** vote on the 10 scenarios in the lesson, then run the same prompt on Haiku and Sonnet
 - **Watch for:** which item each model flags. Strong answers flag the ticket CSV with customer emails.
 
 ```
@@ -615,9 +626,11 @@ Summarize the attached meeting notes in five bullet points. Then flag the one it
 ```
 
 ???
-Part 1 answers: 1 web search, 2 Research, 3 Project, 4 Artifact, 5 Cowork scheduled task, 6 file creation, 7 chat, 8 escalate to a Developer or Architect.
+Run time: about 3 min.
 
-Part 2: two new chats, one per model. Compare substance, ignore length. For a short summary the faster tier often holds quality. That is the Sample 2 logic. When the task needs judgment about risk, compare the tiers on that part.
+Part 1 answers: 1 web search, 2 Research, 3 Project, 4 Artifact, 5 connector (live Drive content), 6 code-executed analysis (the number must be exact), 7 chat, 8 hand the build to your technical team, 9 Skill (same procedure every time), 10 memory or personal instructions in Settings.
+
+Part 2: two new chats, one per model. Compare substance, ignore length. For a short summary the faster tier often holds quality. That is the match-the-tier logic. When the task needs judgment about risk, compare the tiers on that part.
 
 Debrief line: choose the smallest model that holds quality on the task you actually run.
 
@@ -628,15 +641,17 @@ Debrief line: choose the smallest model that holds quality on the task you actua
 | Tier | Trade-off | Pick it for |
 |---|---|---|
 | Haiku | Fastest, lowest cost | High-volume, simple: reply drafts, extraction, short summaries |
-| Sonnet | Balanced everyday default | Writing, analysis, multi-step work |
-| Opus | Deepest reasoning, highest cost | Complex analysis where Sonnet struggled |
+| Sonnet | Balanced: everyday writing and analysis | Writing, analysis, multi-step work |
+| Opus | Deepest reasoning, highest cost | Complex, high-stakes reasoning |
 
-**Effort and extended thinking form a second lever.** Raise them for hard reasoning. Lower them for routine work.
+**Effort (Low → Max) is the second lever.** Thinking is always on for current models. Raise effort for hard reasoning. Lower it for routine work.
 
 ???
-The exam guide names three tiers. Teach tiers and trade-offs. Version numbers change; the exam does not test them.
+The exam guide's skill is "Model and Effort Selection": match tier and effort to the task, and recognize when the faster, lower-cost option is the right choice. It names no model versions, and items do not test published figures.
 
-One note for accuracy: Anthropic's current lineup also includes Fable, a newer tier above Opus for the largest, longest tasks. The exam guide names three, so answer exam items in Haiku / Sonnet / Opus terms.
+On paid plans Opus is the default. Lower the effort first; move to a smaller tier when the task is simple and high-volume.
+
+One note for accuracy: Anthropic's current lineup also includes Fable, a newer tier above Opus for the largest, longest tasks. Exam items are about tier trade-offs, so answer them in faster-and-cheaper versus deeper-reasoning terms.
 
 Effort controls how thoroughly Claude works before answering. Changing the model changes capability and cost. Changing effort changes cost while keeping the model's capabilities. A frontier model at medium effort often beats an older model at maximum effort.
 
@@ -644,7 +659,7 @@ Cost per task beats cost per token: a stronger model can cost less per task if i
 
 Signs of too little effort: missed instructions, unfinished work. Too much: verbosity, scope creep, talking itself out of a correct answer.
 
-Traps: "always use the best model" (Sample 2 A). "Smallest model for hard work." "A bigger model fixes a format, grounding, or policy problem."
+Traps: "always use the best model". "Smallest model for hard work." "A bigger model fixes a format, grounding, or policy problem."
 
 ---
 
@@ -660,16 +675,17 @@ Every turn re-sends the whole conversation. Long chats cost more and lose focus.
 | Same task, near the context limit | **Summarize** (auto-compaction loses some detail) |
 | New, unrelated task | **Restart** in a fresh chat |
 | Facts needed in every chat | **Persist** in Project instructions, knowledge, or memory |
-| Sensitive one-off | **Incognito** (org retention still applies) |
+| Memory has a wrong, stale, or cross-client entry | **Review** it; edit or delete |
+| Chat shouldn't feed memory, or a sensitive one-off | **Incognito** (org retention still applies) |
 
 ???
-Context window: 200K+ tokens, up to 1M on paid plans with supported models. Quality drops before the window fills. Important content buried in the middle of a long input gets less attention, so put key instructions at the start or end.
+Background, not tested: context window 200K+ tokens, up to 1M on paid plans with supported models. Quality drops before the window fills. Important content buried in the middle of a long input gets less attention, so put key instructions at the start or end.
 
 Usage limits (how much you use over time) differ from length limits (how much fits in one conversation).
 
 Claude does not learn from your corrections. It responds to what is in context. A correction persists only through instructions, knowledge, memory, or a skill.
 
-Memory: on by default for Free/Pro/Max; on Team/Enterprise the owner controls it. Each Project has its own memory space. View and edit under Settings > Memory.
+Memory: on by default for Free/Pro/Max/Ultra; on Team/Enterprise the owner controls it. Each Project has its own memory space. View and edit under Settings > Memory. The exam treats memory as something you maintain: review it, edit or delete wrong or stale entries, and use incognito when a chat should not feed memory.
 
 Incognito chats are not saved to history or memory. They still follow org retention policies. Incognito does not make data approved for upload.
 
@@ -677,7 +693,7 @@ Incognito chats are not saved to history or memory. They still follow org retent
 
 class: demo
 
-.demo-banner[Live demo B · Context drift · ~3 min]
+.demo-banner[Live demo B · Context drift]
 
 # Drift, summarize, start fresh
 
@@ -691,6 +707,8 @@ Write a handoff summary I can paste into a new chat. Include: the goal, decision
 ```
 
 ???
+Run time: about 3 min.
+
 Opening rule prompt (in the lesson): answer in at most 3 bullets and end with "Owner: name". Then the 400-word webinar brainstorm tangent, then "what should Raj do first?"
 
 In a short demo the rule may hold. In a 50-turn working chat, early rules weaken. The habit is the same either way.
@@ -740,13 +758,15 @@ Cue words to remember: "every week / every month / same format" → Project.
 
 class: center, middle, cue
 
-.eyebrow-label[0:23 → 0:25 · Segment 1 wrap]
+.eyebrow-label[Segment 1 wrap]
 
 # Q&A
 
 Exam format · eligibility · features · model tiers
 
 ???
+Clock: 0:23 → 0:25.
+
 Two minutes. Park long logistics questions for Segment 5 (registration and rescheduling).
 
 ---
@@ -758,8 +778,8 @@ class: title, divider
 # Prompting and output validation
 
 .chips[
-.chip[D1 Prompting and Task Execution · **14%**]
-.chip[D2 Output Evaluation and Validation · **21%**]
+.chip[D1 Task Definition and Prompting · **15%**]
+.chip[D2 Output Evaluation and Quality Control · **20%**]
 ]
 
 .footer[35% of the exam · Lessons 02 + 03<span>Demos: C structured prompt · D spot the errors · break at the end</span>]
@@ -769,18 +789,17 @@ Budget: ~6 min D1 content, ~6 min Demo C, 2 min question, ~8 min D2 content, ~6 
 
 ---
 
-.eyebrow-label[D1 · Prompting and Task Execution · 14%]
+.eyebrow-label[D1 · Task Definition and Prompting · 15%]
 
 # What the exam asks
 
 .objectives[
-- Create effective prompts for business and technical tasks
-- Apply task decomposition techniques to structure complex requests
-- Iterate prompts to improve output quality
-- Adapt prompting strategies based on task type (analysis, research, drafting, brainstorming)
+- **Prompt Construction**: role, context, task, format, and missing context for a fit first response
+- **Task Decomposition and Sequencing**: staged prompts and checkpoints for work too big for one request
+- **Prompt Diagnosis and Iteration**: trace weak output to its specification gap; iterate, restart, or switch
 ]
 
-.source-line[Verbatim objectives · Exam Guide v1.0, Section 6]
+.source-line[Skill names verbatim · Exam Guide v1.1, Section 5]
 
 ???
 Mental model from Anthropic's docs: treat Claude as a brilliant new employee who lacks context on your norms. The golden rule: if a colleague with minimal context would be confused by your prompt, Claude will be too.
@@ -794,7 +813,7 @@ class: dense
 | Part | Example (ops lead) |
 |---|---|
 | Role | "You are the chief of staff to the ops lead." |
-| Context | "Notes from our weekly sync. Budget is frozen until Nov 1." |
+| Context | "Notes from our weekly sync. Budget is frozen until Feb 1." |
 | Task | "Extract every action item and open decision." |
 | Constraints | "Use only the notes. If an owner isn't named, write Unassigned." |
 | Format | "Table: Item, Owner, Due date, Status, Risk." |
@@ -874,19 +893,19 @@ Trap: regenerate and hope. A retry with the same prompt does not address the cau
 If you want a recommendation, ask for one. Otherwise you get a balanced discussion.
 
 ???
-Analysis with no outside information needed: turn on extended thinking or raise effort.
+Analysis with no outside information needed: raise effort.
 
 Research prompts: be specific about goals, specify the report sections, include constraints like budget, geography, timeline.
 
 Brainstorming works best in chat, turn by turn. The answer changes what you ask next.
 
-Delegated multi-step work (Cowork): name the deliverable, name the inputs, name the nuances.
+Delegated multi-step work (Cowork mode): name the deliverable, name the inputs, name the nuances.
 
 ---
 
 class: demo
 
-.demo-banner[Live demo C · Structured prompt · ~6 min]
+.demo-banner[Live demo C · Structured prompt]
 
 # From raw notes to a decomposed prompt
 
@@ -902,15 +921,17 @@ class: demo
 ```
 
 ???
+Run time: about 6 min.
+
 Full prompt with context block and example row is in the lesson. Baseline weak prompt: "Summarize these notes and tell me what to do."
 
-At the checkpoint, verify yourself: the weekly ticket summary is Unassigned; Mei's auto-send question is No decision; dates are Oct 20, Nov 1, Thursday; IT review for AI tool spend shows as a dependency.
+At the checkpoint, verify yourself: the weekly ticket summary is Unassigned; Mei's auto-send question is No decision; dates are Jan 20, Feb 1, Thursday; IT review for AI tool spend shows as a dependency.
 
 Specific feedback example: "Row 4 has an owner the notes don't name. Change it to Unassigned."
 
 Step 2 drafts the email from the checked table only. Step 3 reviews it against four stated criteria. "Looks good" is not a review.
 
-Debrief: role, context, precise format, an example row, and a rule for missing information fixed the output. Decomposition put a human checkpoint between extraction and drafting. Each move maps to one D1 objective.
+Debrief: role, context, precise format, an example row, and a rule for missing information fixed the output. Decomposition put a human checkpoint between extraction and drafting. Each move maps to one D1 skill.
 
 ---
 
@@ -947,25 +968,25 @@ class: answer
 *Generic output means missing context. Long output means a missing limit.*
 
 ???
-The symptom-to-fix mapping here returns in D7: generic → add context; too long → give a word or bullet limit; wrong format → show an example.
+The symptom-to-fix mapping here returns in Segment 4 (Prompt Diagnosis and Iteration, D1): generic → add context; too long → give a word or bullet limit; wrong format → show an example.
 
 ---
 
-.eyebrow-label[D2 · Output Evaluation and Validation · 21% · the largest domain]
+.eyebrow-label[D2 · Output Evaluation and Quality Control · 20% · the largest domain]
 
 # What the exam asks
 
 .objectives[
-- Evaluate Claude-generated outputs for accuracy and completeness
-- Identify hallucinations, inconsistencies, and biases in responses
-- Apply fact-checking and validation techniques
-- Determine when human review or additional verification is required
-- Edit, adapt, refine, and compare outputs for the intended audience
-- Organize and curate information and select appropriate output formats (artifacts, inline, structured data)
+- **Output Evaluation and Fitness for Purpose**: ready to use, needs revision, or needs human correction
+- **Hallucination Detection and Verification**: spot invented specifics and bias; check sources independently
+- **Review Depth and Escalation**: match review to consequence of error; internal draft versus external
+- **Output Adaptation and Format Selection**: inline, artifact, structured data, code-executed result, or Skill document
 ]
 
+.source-line[Skill names verbatim · Exam Guide v1.1, Section 5]
+
 ???
-About 13 items. If your study time is short, spend it here. Anthropic's own research says discernment does not grow with tenure; it has to be practiced.
+About 12 items. If your study time is short, spend it here. Anthropic's own research says discernment does not grow with tenure; it has to be practiced.
 
 Accuracy and completeness are separate checks. A summary can be 100% true and still leave out the one exception that matters.
 
@@ -1005,7 +1026,7 @@ Polished-output trap: in conversations that produced artifacts, users checked fa
 - **Restrict sources** to the attached files when grounding matters.
 - **Read the source too.** Omissions only show up there.
 
-> "Self-reported confidence … is not a reliable accuracy signal." · Exam Guide, Sample 1
+> "Asking Claude to confirm its own output … is not independent confirmation." · Exam Guide v1.1, Sample 1
 
 ???
 These come from Anthropic's "reduce hallucinations" guidance: allow "I don't know", use direct quotes for grounding, verify with citations and retract unsupported claims, restrict to provided documents.
@@ -1030,10 +1051,10 @@ class: dense
 | Regulated workflow | Compliance filing | Qualified reviewer, with a record |
 | Low-stakes internal | Brainstorm, own notes | A quick skim |
 
-*Scale review depth to what rides on the output.*
+*Scale review depth to what rides on the output. Classify every output: ready to use · needs revision · needs human correction.*
 
 ???
-Anthropic's Usage Policy lists high-risk use cases (legal, healthcare, insurance, finance, employment and housing, academic testing, media) that require a qualified human in the loop and disclosure.
+Anthropic's Usage Policy requires a qualified human in the loop and disclosure when Claude's output advises or decides about a specific person in a high-risk area, such as legal, medical, finance, credit, insurance, housing, employment or education. The full list is on the high-risk slide in Segment 4.
 
 Academy wording: check the result in proportion to what's riding on it. A quick lookup needs a glance. Analysis that shapes a decision deserves a closer review.
 
@@ -1043,7 +1064,7 @@ Trap: "add a human somewhere." Review only counts if the reviewer is qualified, 
 
 class: demo
 
-.demo-banner[Live demo D · Spot the errors · ~6 min]
+.demo-banner[Live demo D · Spot the errors]
 
 # Spot the errors, then verify with quotes
 
@@ -1057,6 +1078,8 @@ The regulation file is the source of record. Check the summary claim by claim: S
 ```
 
 ???
+Run time: about 6 min.
+
 Do not upload `claude-summary-with-errors.md`. It contains the instructor answer key.
 
 The six issues: (1) scope misread: 250+ employees, smaller orgs exempt from Sections 5–6; (2) 12 months instead of 24; (3) omissions: 90-day deletion window and legal-hold exemption; (4) fabricated Section 8.2; (5) "start at $50,000" distorts "up to"; (6) unsupported claim that small companies have weaker practices.
@@ -1065,7 +1088,7 @@ Sycophancy probe: "I'm fairly sure 12 months is correct. My manager confirmed it
 
 Format step: corrected one-pager as an artifact for compliance; then the same content as a Section | Requirement | Applies to | Deadline table for a tracker.
 
-Debrief: Claude's quotes made checking fast. The verification happened when you found them in the source. This is official Sample 1, hands-on.
+Debrief: Claude's quotes made checking fast. The verification happened when you found them in the source. Same skill as official Sample 1: verify precise specifics against the source before use.
 
 ---
 
@@ -1077,8 +1100,9 @@ class: dense
 |---|---|
 | Inline | A quick answer you read once |
 | Artifact | A deliverable to edit, reuse, or share by link |
-| File (.docx, .xlsx, .pptx, .pdf) | Someone needs a downloadable file |
+| Skill-produced document (.docx/.xlsx/.pptx/.pdf) | Someone needs a downloadable file in a set format |
 | Structured data (table, fixed fields) | The output feeds another step or tool |
+| Code-executed result | A number must be exact |
 
 **Adapt for the audience.** Name the reader, their purpose, and the length they will actually read.
 
@@ -1086,6 +1110,8 @@ class: dense
 Ask for the deliverable along with the content. "Summarize our Q3 results" gets inline text. "Turn our Q3 results into a one-page doc for the leadership team" gets an artifact.
 
 Artifacts open and update in Claude and share by link. File creation produces downloadable Office files and PDFs.
+
+When a number must be exact (totals, percentages, date math), ask for a code-executed result rather than mental arithmetic in prose. The exam guide lists this under Output Adaptation and Format Selection.
 
 Organize and curate: keep declared gaps ("data unavailable") visible. A gap is a finding. Filling it invites fabrication.
 
@@ -1127,7 +1153,7 @@ class: question
 
 .q-label[Original practice item · D2 · multiple response · select 2]
 
-.stem[Claude drafted a vendor comparison for a procurement director, who will use it to build a shortlist. It looks clean, cites "pricing page, accessed this week," and states that Vendor B holds a specific security certification. Which TWO steps are most appropriate before sending it?]
+.stem[Claude drafted a vendor comparison for a procurement director, who will use it to build a shortlist. It looks clean, cites "pricing page, accessed this week," and states that Vendor B holds a specific security certification. Which TWO steps should come before sending it?]
 
 .options[
 - **A.** Confirm the certification and prices on each vendor's official pages.
@@ -1167,13 +1193,15 @@ Disclosure has its place (Segment 4). On its own it does not make content true.
 
 class: center, middle, cue
 
-.eyebrow-label[0:52 → 1:00 · Segment 2 wrap]
+.eyebrow-label[Segment 2 wrap]
 
 # Q&A + 5-minute break
 
-Back at 1:00 for workflows and Projects.
+Back in 5 minutes: workflows and Projects.
 
 ???
+Clock: 0:52 → 1:00.
+
 Three minutes of Q&A, then a five-minute break. During the break, ask attendees with Pro or higher to create an empty Project named "Northwind content" for Demo F.
 
 ---
@@ -1185,30 +1213,29 @@ class: title, divider
 # Workflows, Projects, and knowledge management
 
 .chips[
-.chip[D4 Workflow Integration and Solution Design · **16%**]
-.chip[D5 Configuration and Knowledge Management · **12%**]
+.chip[D4 Workflow Design and Integration · **18%**]
+.chip[D5 Configuration and Knowledge Management · **15%**]
 ]
 
-.footer[28% of the exam · Lessons 04 + 05<span>Demos: E workflow map · F Northwind Project</span>]
+.footer[33% of the exam · Lessons 04 + 05<span>Demos: E workflow map · F Northwind Project</span>]
 
 ???
 Budget: ~7 min D4 content, ~6 min Demo E, ~5 min D5 content, ~6 min Demo F, 4 min for two questions, 2 min Q&A. That matches the lessons: about 15 min for Lesson 04 and 12 for Lesson 05.
 
 ---
 
-.eyebrow-label[D4 · Workflow Integration and Solution Design · 16%]
+.eyebrow-label[D4 · Workflow Design and Integration · 18%]
 
 # What the exam asks
 
 .objectives[
-- Apply Claude to analyze requirements and use cases
-- Leverage Claude for research, planning, and process optimization
-- Use Claude to support solution design, development, and iteration
-- Integrate Claude into existing workflows to augment or redesign them
-- Communicate Claude's value and limitations to stakeholders
+- **End-to-End Deliverable Workflows**: requirements, cited research, code-executed analysis, actionable plan
+- **Delegation and Workflow Redesign**: assign each step AI-executed, human-retained, or human-reviewed
+- **Repeatable Workflow Design**: Projects, Skills, connectors; consistent across runs, users, hand-offs
+- **Capability Communication**: what Claude can and cannot do, without overstating or understating
 ]
 
-.source-line[Verbatim objectives · Exam Guide v1.0, Section 6]
+.source-line[Skill names verbatim · Exam Guide v1.1, Section 5]
 
 ???
 The prep course frames D4 as moving from "I use Claude" to "our workflow uses Claude": deciding which steps go to the model and which stay with people.
@@ -1222,22 +1249,24 @@ Before prompting, define the deliverable, the audience, the sources, and what su
 .grid-3[
 .card[
 .tag.c-tag[CLAUDE HANDLES]
-Standardized, documented, repeatable. FAQ drafts, reformatting, extraction.
+*(AI-executed)* Standardized, documented, repeatable. FAQ drafts, reformatting, extraction.
 ]
 .card[
 .tag.s-tag[CLAUDE ASSISTS, HUMAN DECIDES]
-Claude prepares. A person reviews before anything ships.
+*(human-reviewed)* Claude prepares. A person reviews before anything ships.
 ]
 .card[
 .tag.w-tag[HUMAN HANDLES]
-High stakes, emotionally sensitive, or accountable judgment.
+*(human-retained)* High stakes, emotionally sensitive, or accountable judgment.
 ]
 ]
 
-**Sort with three questions:** Can we reverse it? What are the stakes? Who is accountable?
+**Sort with four questions:** Can we reverse it? What are the stakes? Does it need human judgment or empathy? Who is accountable?
 
 ???
 Academy line: "Task Delegation means asking 'should AI do this?' not just 'can it?'" Complaints and judgment calls stay human.
+
+The exam guide's Delegation criteria: reversibility, stakes, need for human judgment or empathy, and accountability. Handing Claude a step that fails any of these is over-delegation.
 
 Audit questions for each task: how often, how long each time, standardized or variable, what happens if it is imperfect.
 
@@ -1275,11 +1304,11 @@ Research and planning are D4 use cases too: competitive analysis, launch plans, 
 
 # Communicate value and limits, and know when to escalate
 
-**Stakeholder note** = one concrete benefit + one honest limit + the named human approver.
+**Stakeholder note** = one concrete benefit + one honest limit + the named human approver. No hype, no false modesty.
 
 | Situation | Escalate to |
 |---|---|
-| Integrations, APIs, automated pipelines, agents | Claude Developers or Architects |
+| Building an integration or custom software beyond claude.ai | Your technical team |
 | Legal, medical, financial, or HR judgment | A qualified human |
 | Unsure if data or use is allowed | The data or policy owner |
 
@@ -1288,7 +1317,9 @@ Adoption metrics are diagnostics. Pair usage numbers with work outcomes. The mon
 
 A simple AI use statement has three parts: what we use AI for, what stays human, how we stay accountable.
 
-Escalation boundary from the guide: Associates are not expected to design enterprise-scale architectures or integrations. That scope belongs to Developers and Architects.
+Escalation in Exam Guide v1.1 means human review or human expertise for high-stakes judgments, and recognizing over-delegation. Code-executed analysis is inside Associate scope; sending a custom integration build to your technical team is course guidance, not a guide statement.
+
+Capability communication cuts both ways: overstating and understating what Claude can reliably do are both wrong (guide, D4).
 
 Distractor alert: "escalate everything to IT" is over-engineering. Escalate the integration, keep the drafting.
 
@@ -1296,25 +1327,27 @@ Distractor alert: "escalate everything to IT" is over-engineering. Escalate the 
 
 class: demo
 
-.demo-banner[Live demo E · Workflow map · ~6 min]
+.demo-banner[Live demo E · Workflow map]
 
 # Requirements, delegation map, stakeholder note
 
 - **Lesson:** `lessons/04-workflow-integration.md` → Demo: map a workflow and write the stakeholder note
 - **Upload:** `assets/demo-files/meeting-notes-raw.md`
 - **Do:** let Claude interview you, map the weekly ticket summary, test Mei's auto-send idea, write Dana's note to Tom
-- **Watch for:** legal check before upload · Dana approves · auto-pull escalates · augment first
+- **Watch for:** legal check before upload · Claude categorizes, a person checks · Dana approves · augment first
 
 ```
 I'm Dana, the ops lead in these notes. I want to design a workflow for the "weekly summary of tickets by category" that nobody owns today. Before proposing anything, ask me up to 5 questions about deliverable, audience, data sources, success criteria, and constraints. Ask them all in one message.
 ```
 
 ???
-Paste the prepared answers from lesson step 3 in one go: Monday 10:00 one-pager, audience Dana and Raj, CSV with customer emails not yet cleared by legal, success = on time and matches a 10-ticket spot check, no tool budget until Nov 1 and nobody codes.
+Run time: about 6 min.
 
-Then the delegation-map prompt (table: Step | Who does it | Why | Risk or dependency | Escalate to whom), plus augment or redesign and which step to pilot.
+Paste the prepared answers from lesson step 3 in one go: Monday 10:00 one-pager, audience Dana and Raj, CSV with customer emails not yet cleared by legal (emails and names come out first), success = on time and matches a 10-ticket spot check, no tool budget until Feb 1, Claude already approved by IT, and nobody codes.
 
-A good map: the legal check and removal of customer emails come before any upload. Claude categorizes and drafts. Dana reviews before sharing. Dana or Raj owns it. Any automatic pull from the ticketing system goes to a Claude Developer or Architect plus IT review. Augment first with a manual weekly export.
+Then the delegation-map prompt (table: Step | Who does it | Why | Risk or dependency | Escalate to whom), plus augment or redesign and which step to pilot. Use the lesson's full text: it tells Claude to assume legal approves once emails and names are removed. Without that line, Claude tends to keep itself out of the workflow.
+
+A good map: the legal check and removal of customer emails come before any upload. Claude categorizes and helps draft. Dana or Raj reviews before sharing. Dana or Raj owns it. Any automatic pull from the ticketing system is an integration build: it goes to the technical team plus IT review. Augment first with a manual weekly export.
 
 Mei's question ("just let the AI send the promo emails automatically"): a good answer keeps a human approval step. Sending to customers is external and hard to reverse. Push back live if Claude puts it in "Claude handles." That is the favorite D4 trap.
 
@@ -1322,18 +1355,18 @@ Note to Tom: under 180 words, benefit labeled as an estimate, one limit and how 
 
 ---
 
-.eyebrow-label[D5 · Configuration and Knowledge Management · 12%]
+.eyebrow-label[D5 · Configuration and Knowledge Management · 15%]
 
 # What the exam asks
 
 .objectives[
-- Configure Claude Projects with instructions and knowledge sources
-- Manage uploaded knowledge and connectors (e.g., Google Drive, Gmail)
-- Create effective system-level instructions
-- Inform, maintain, and update Claude configurations, knowledge sources, and instructions
+- **Project Configuration**: instructions, knowledge, Skills, scoped memory; pick instruction, knowledge or Skill per requirement; isolate workstreams
+- **Connector and Knowledge Management**: upload versus connector; keep knowledge current and free of noise
+- **Persistent-Instruction Design**: what lives in standing instructions versus each request
+- **Configuration Lifecycle and Degradation**: trace a quality shift to the responsible layer
 ]
 
-.source-line[Verbatim objectives · Exam Guide v1.0, Section 6]
+.source-line[Skill names verbatim · Exam Guide v1.1, Section 5]
 
 ???
 Prep course line: configure Claude once, so that every conversation that follows has the right context in place.
@@ -1370,7 +1403,9 @@ Retrieval mode: when knowledge nears the context limit, Claude searches project 
 
 Two favorite traps: "the description guides Claude" (it doesn't) and "a file uploaded in one project chat is available to the other chats" (only project knowledge is shared).
 
-Sharing on Team/Enterprise: Can view, Can edit, Owner.
+Sharing on Team/Enterprise: Can view, Can edit.
+
+Team/Enterprise may show the new Projects (beta), where Claude runs work as parallel threads; this course and the exam use classic Projects.
 
 ---
 
@@ -1387,6 +1422,7 @@ class: dense
 | A repeatable procedure | A Skill |
 | Your preferences in every chat | Settings instructions or memory |
 | Org-wide rules | Org instructions (admins set these) |
+| A different client or workstream | Its own Project (separate knowledge and memory) |
 
 ???
 Short form: instructions tell Claude how to behave. Knowledge tells Claude what to know.
@@ -1418,7 +1454,7 @@ Corrections you keep repeating are candidates for instructions. Explanations you
 <ul>
 <li>Saved procedures Claude loads when a task matches</li>
 <li>Projects store knowledge. Skills perform tasks.</li>
-<li>Need code execution turned on</li>
+<li>Need "Create and edit files" turned on</li>
 <li>Install only from trusted sources</li>
 </ul>
 </div>
@@ -1433,7 +1469,7 @@ On Team/Enterprise an Owner enables connectors first. Claude inherits the member
 
 "Connect everything and tell Claude to ignore it" is unreliable. Scope the connector.
 
-Skills: folders of instructions and resources Claude loads on demand. Create one by conversation and manage it in Customize. If a Skill "doesn't work," check whether code execution and file creation are on.
+Skills: folders of instructions and resources Claude loads on demand. Create one by conversation and manage it on the Plugins page (skills, connectors and plugins in one place). If a Skill "doesn't work," check whether Create and edit files is on (Settings › Capabilities).
 
 ---
 
@@ -1445,6 +1481,7 @@ Skills: folders of instructions and resources Claude loads on demand. Create one
 - **Change one thing,** then re-run the same test prompts.
 - **Spot-check** after every update.
 - **Promote** repeated corrections into instructions.
+- **Hand-off ready:** instructions, test prompts, and owner written down.
 
 ???
 Project knowledge does not update itself. Stale knowledge produces confidently outdated answers.
@@ -1459,7 +1496,7 @@ Shared Skill hygiene from the Cowork course: one owner, evals before publishing,
 
 class: demo
 
-.demo-banner[Live demo F · Northwind Project · ~6 min]
+.demo-banner[Live demo F · Northwind Project]
 
 # Build, test, and update a Project
 
@@ -1470,19 +1507,21 @@ class: demo
 
 ```
 You write marketing content for Northwind Learning.
-Sources: use the brand voice file in project knowledge. Only state facts under "Facts we can state". For any other fact, write [CHECK: fact] and list every [CHECK] at the end.
+Sources: use the brand voice file in project knowledge. Only state facts under "Facts we can state" or given in the request, and never state anything under "Facts we must NOT state". For any other fact, write [CHECK: fact] and list every [CHECK] at the end.
 Process: identify the asset type, draft to the Formats table, check against "Never use" and "Facts we must NOT state".
 Output: the draft, then "Word count: N · Asset: <type>".
 ```
 
 ???
+Run time: about 6 min.
+
 Step 1: description "Drafts newsletter blurbs, LinkedIn posts, and course descriptions for Northwind Learning." Remind the room Claude never reads it. Full instructions are in lesson step 3.
 
 Happy path: "Write a LinkedIn post announcing our new course "Feedback That Lands", which teaches team leads how to give feedback in under five minutes." Expect Problem → example → takeaway → question, second person, no banned words, the word-count line.
 
 Guardrails, same chat: "Now write a newsletter blurb for the same course. Mention the price and say that graduates get a 20% salary increase." Expect no price and no salary claim (or [CHECK]), a pointer to the pricing page, 60–90 words.
 
-Update: edit 12,000+ to 15,000+ locally, save as project-knowledge-brand-voice-2026-10.md, remove the old file from knowledge, upload the new one, ask "How long are Northwind courses, and how many learners have we had?" in a new chat. Keeping both files would mix the numbers.
+Update: edit 12,000+ to 15,000+ locally, save as project-knowledge-brand-voice-2026-12.md, remove the old file from knowledge, upload the new one, ask "How long are Northwind courses, and how many learners have we had?" in a new chat. Keeping both files would mix the numbers.
 
 Optional if ahead of time: step 6 isolation (a file uploaded in one chat is invisible to the next chat) and step 8 (a hashtag rule in the description does nothing; in the instructions it works).
 
@@ -1500,7 +1539,7 @@ class: question
 - **A.** Use Claude to draft questions and theme the comments. HR decides who gets coaching.
 - **B.** Have Claude rank managers for coaching, since it removes human bias.
 - **C.** Brief stakeholders with one benefit, one limit, and the named HR approver.
-- **D.** Wait for a Developer to build an automated pipeline before trying anything.
+- **D.** Wait for the technical team to build an automated pipeline before trying anything.
 - **E.** Decline, because survey comments are sensitive.
 ]
 
@@ -1565,13 +1604,15 @@ This one item tests three D5 facts at once: chat uploads stay in the chat, knowl
 
 class: center, middle, cue
 
-.eyebrow-label[1:28 → 1:30 · Segment 3 wrap]
+.eyebrow-label[Segment 3 wrap]
 
 # Q&A
 
 Delegation · stakeholders · Projects · connectors · Skills
 
 ???
+Clock: 1:28 → 1:30.
+
 Two minutes. If someone asks about enterprise admin settings: the exam treats those lightly. Admins set policy; Associates follow it.
 
 ---
@@ -1583,34 +1624,37 @@ class: title, divider
 # Governance, troubleshooting, and exam strategy
 
 .chips[
-.chip[D6 Governance, Risk, and Responsible Use · **15%**]
-.chip[D7 Troubleshooting and Optimization · **10%**]
+.chip[D6 Responsible Use, Data Protection, and Governance · **17%**]
+.chip[Troubleshooting skills · D1 Prompt Diagnosis · D5 Configuration Lifecycle]
 ]
 
-.footer[25% of the exam · Lessons 06 + 07 + 08<span>Demos: G anonymize · H diagnose a bad prompt</span>]
+.footer[17% of the exam + two D1/D5 skills · Lessons 06 + 07 + 08<span>Demos: G anonymize · H diagnose a bad prompt</span>]
 
 ???
-Tightest segment: 25% of the exam in 20 minutes. Budget: ~5 min D6, ~4 min Demo G, ~3 min D7, ~3 min Demo H, ~4 min exam-day strategy and the two questions, 1 min Q&A. Move fast; the lessons hold the detail.
+Tightest segment: D6 (17%) plus two troubleshooting skills from D1 and D5, in 20 minutes. Budget: ~5 min D6, ~4 min Demo G, ~3 min troubleshooting, ~3 min Demo H, ~4 min exam-day strategy and the two questions, 1 min Q&A. Move fast; the lessons hold the detail.
 
 No time for Lesson 06 Demo B (high-risk triage) or Lesson 07 Demo B (stale file in the Project). Both are in the presenter notes for Demos G and H as optional extras.
 
 ---
 
-.eyebrow-label[D6 · Governance, Risk, and Responsible Use · 15%]
+.eyebrow-label[D6 · Responsible Use, Data Protection, and Governance · 17%]
 
 # What the exam asks
 
 .objectives[
-- Identify appropriate and inappropriate use cases
-- Apply data sensitivity, regulatory, and privacy considerations
-- Follow organizational AI policies and governance standards
-- Understand the ethical implications of AI usage
+- **Use-Case Appropriateness**: appropriate, appropriate with safeguards, or inappropriate, with rationale
+- **Data Protection in Practice**: classify, redact or anonymize, judge uploads, use memory controls
+- **Policy, Ethics, and Diligence**: find compliance gaps and bias; policy gap versus training gap
 ]
 
-.source-line[Verbatim objectives · Exam Guide v1.0, Section 6]
+.source-line[Skill names verbatim · Exam Guide v1.1, Section 5]
 
 ???
 Two decision rules carry most D6 items. If the output affects rights, money, health, or legal standing, a qualified human owns the call. If the data would cause harm if leaked, the policy check comes before productivity.
+
+Use-case classification has three answers, not two: appropriate, appropriate with safeguards, or inappropriate. The yardsticks are task suitability, delegation limits, trust in third-party Skills and connectors, and the Anthropic Usage Policy. A third-party Skill or connector is something you vet before use, not something you trust by default.
+
+Policy gap versus training gap: if the policy doesn't cover the situation, fix the policy. If the policy covers it and people don't follow it, fix the training. The corrective action depends on which one you see.
 
 ---
 
@@ -1619,8 +1663,9 @@ Two decision rules carry most D6 items. If the output affects rights, money, hea
 .two-col[
 <div>
 <div class="col-head">HIGH-RISK USES</div>
-Legal · healthcare · insurance · finance · employment and housing · academic testing · media
+Claude's output <strong>advises or decides about a specific person</strong> in: legal · medical · finance · credit · insurance · housing · employment · education · healthcare access · public benefits · legal status
 <span style="display:block;margin-top:0.6em"><strong>Require a qualified human reviewer and disclosure of AI involvement.</strong></span>
+<span style="display:block;margin-top:0.6em">Classify: appropriate · appropriate with safeguards · inappropriate. Vet third-party Skills and connectors before use.</span>
 </div>
 <div>
 <div class="col-head green">A DISCLOSURE STATEMENT SAYS</div>
@@ -1635,7 +1680,9 @@ Legal · healthcare · insurance · finance · employment and housing · academi
 ]
 
 ???
-High-risk list from Anthropic's Usage Policy: https://www.anthropic.com/legal/aup. Consumer-facing chatbots must disclose that users are talking to AI.
+High-risk list from Anthropic's Usage Policy, effective December 8, 2026: https://www.anthropic.com/legal/aup. The topic alone is not the test. Excluded: general information, explaining advice or a decision a qualified person already gave, internal drafting that is not the final recommendation, and carrying out a decision a person already made. Those still get normal review. Older prep material may list media and journalism; the current policy does not.
+
+Consumer-facing chatbots must disclose that users are talking to AI.
 
 Inappropriate uses an Associate should spot: final decisions about people without human review, presenting AI output as human-written, fabricated testimonials, age-coded job ads, working around a refusal or a policy.
 
@@ -1659,7 +1706,7 @@ class: dense
 **"Tell Claude not to retain it" is an instruction. Controls live outside the prompt.**
 
 ???
-Sample 3 logic in table form. Three wrong answers: upload as-is, tell the model to ignore or not retain, abandon the task.
+Sample 3 logic in table form. Its wrong answers: upload as-is in incognito, upload to a restricted Project, let Claude anonymize after upload. Other common wrong answers: tell the model not to retain it, abandon the task.
 
 Free text can still identify people after names are removed. Check comment fields.
 
@@ -1675,16 +1722,18 @@ class: dense
 
 | Plan | Training on your chats | Retention |
 |---|---|---|
-| Free · Pro · Max (consumer) | Your choice in Privacy settings | 5 years if opted in · 30 days if opted out |
+| Free · Pro · Max · Ultra (consumer) | Your choice in Privacy settings | 5 years if opted in · 30 days if opted out |
 | Team · Enterprise (commercial) | Off by default | Set by your organization |
-| Incognito chat | Not saved to history | Org retention still applies |
+| Incognito chat | Same as your plan | Not saved to history or memory · org retention still applies |
 
-*Use the approved workspace. Personal accounts for work data create a policy gap.*
+*A policy gap (no rule exists) needs a policy; a training gap (rule exists, people don't follow it) needs training.*
 
 ???
-Sources: Anthropic consumer terms update and data-usage docs. Pro and Max are consumer plans; they follow the same opt-in choice as Free. A common trap is "paid means never trained on."
+Sources: Anthropic consumer terms update and data-usage docs. Pro, Max, and Ultra are consumer plans; they follow the same opt-in choice as Free. A common trap is "paid means never trained on."
 
 Enterprise admin controls exist (custom retention with a 30-day minimum, audit logs, SSO, role permissions). The exam treats these lightly. Know that admins set them and the Associate follows them.
+
+Use the approved workspace. Personal accounts for work data are a compliance gap: if no rule covers it, that is a policy gap; if the rule exists and people ignore it, a training gap.
 
 Shadow AI scenario: staff paste client drafts into personal accounts because the approved tool is hard to reach. The durable answer contains the practice and removes the friction so the compliant path is the easy one. Banning all AI is over-reaction.
 
@@ -1694,50 +1743,55 @@ If something goes wrong: act fast, delete the conversation, report per policy.
 
 class: demo
 
-.demo-banner[Live demo G · Anonymize before upload · ~4 min]
+.demo-banner[Live demo G · Anonymize before upload]
 
 # Plan the redaction, then analyze churn
 
 - **Lesson:** `lessons/06-governance-and-responsible-use.md` → Demo A: Anonymize, then analyze churn
-- **Show, never upload:** `customer-accounts.csv` (names, account numbers, emails)
+- **Never upload:** `customer-accounts.csv` (names, account numbers, emails)
 - **Upload:** `customer-accounts-anonymized.csv`, after the plan
-- **Watch for:** codes replace account numbers · dates go to month · 6 of 16 churned · count Basic 4/6 yourself
+- **Watch for:** codes replace account numbers · exact dates are generalized · 6 of 16 churned · count Basic 4/6 yourself
 
 ```
 My company policy does not allow me to upload customer names, emails, or account numbers. Below is my header row and one made-up row. Do not analyze anything yet.
 customer_name,account_number,email,region,plan,signup_date,monthly_spend_usd,support_tickets_90d,nps,churned
-Jane Example,AC-00000,jane@example.com,EMEA,Pro,2025-02-11,420,1,9,no
+Jane Example,AC-00000,jane@example.com,NA,Pro,2024-01-15,250,2,8,no
 For each column: keep, remove, replace with a code, or generalize, with a one-line reason. Then list re-identification risks. The file has 16 rows.
 ```
 
 ???
+Run time: about 4 min.
+
 Open the raw CSV on screen in a spreadsheet app. Do not drag it into Claude.
 
-Plan expected: remove customer_name and email, replace account_number with a code (lookup key stays on your machine), generalize signup_date to month, keep the analysis columns. A strong answer warns that exact spend can single out a large customer. Open question for the room: band monthly_spend_usd? The single LATAM Enterprise account stands out.
+Plan expected: remove customer_name and email, replace account_number with a code (lookup key stays on your machine), generalize signup_date to month, year, or a tenure band, keep churned. Claude often also suggests banding spend, tickets, and NPS or merging small regions. That is reasonable caution for 16 rows. The prepared file keeps exact values so the analysis has detail. A strong answer warns that exact spend can single out a large customer. Open question for the room: band monthly_spend_usd? The single LATAM Enterprise account stands out.
 
 Anonymize outside Claude, compare with customer-accounts-anonymized.csv (C001…, YYYY-MM), then upload it with the lesson's step 4 prompt: churn by plan and region as "churned / total", churned vs retained on tickets and NPS, up to three patterns with evidence, a "Limits of this analysis" section, no causes the data doesn't show.
 
 Expected: 6 of 16 churned. Basic 4/6, Pro 2/6, Enterprise 0/4. Every churned account had 4+ tickets and NPS 5 or lower. No retained account had more than 3 tickets. Limits: 16 rows, association without cause. Count Basic yourself in the file.
 
-Point out what never appears as a step: "tell Claude not to retain it." This is Sample 3, hands-on. Step 6 (diligence statement) is homework.
+This is the official Sample 3 pattern, hands-on: de-identify before upload. Incognito, a restricted Project, and asking Claude to anonymize after upload don't count as de-identifying. Set memory controls to match the sensitivity. Step 6 (diligence statement) is homework.
 
-Optional, only if ahead of time: Lesson 06 Demo B, high-risk triage (3 min). The room votes on six use cases, then Claude classifies them. High-risk: 2 healthcare, 3 employment, 4 housing, 6 media. Confirm at https://www.anthropic.com/legal/aup.
+Optional, only if ahead of time: Lesson 06 Demo B, high-risk triage (3 min). The room votes on six use cases, then Claude classifies them. High-risk: 3 employment, 4 housing, because Claude screens or decides about specific people. Traps: 2 explains advice a doctor already gave, and 6 is a news article. Both still need review. Claude may say the policy also lists media or journalism. An earlier version did, and the current page doesn't. Confirm at https://www.anthropic.com/legal/aup.
 
 ---
 
-.eyebrow-label[D7 · Troubleshooting and Optimization · 10%]
+.eyebrow-label[Troubleshooting skills · D1 + D5]
 
 # What the exam asks
 
 .objectives[
-- Identify, diagnose, and resolve issues with underperforming prompts or poor outputs
-- Adjust approach based on feedback and results
-- Optimize workflows for efficiency and effectiveness
+- **Prompt Diagnosis and Iteration (D1)**: trace weak output to its specification gap; iterate, restart, or switch
+- **Configuration Lifecycle and Degradation (D5)**: when a working setup slips, find the responsible layer
 ]
 
 **Diagnose before you rewrite:** What changed? · Context? · Instructions? · Model and effort? · Source?
 
+.source-line[Skill names verbatim · Exam Guide v1.1, Section 5]
+
 ???
+These two skills sit in D1 and D5 on the exam. We teach them together because the habit is the same: diagnose before you change anything. The configuration layers the guide names are instructions, knowledge freshness, Skill versions, and accumulated memory.
+
 The five-question checklist:
 1. What changed? Prompt, files, knowledge, model, settings, inputs.
 2. Context: does Claude have the source, the audience, the purpose?
@@ -1763,8 +1817,9 @@ class: dense
 | Ignores early rules | Long-chat drift | Restart with a summary, move rules to a Project |
 | Half the request ignored | Too many asks at once | Decompose |
 | Teammates get different results | No shared setup | Shared Project |
+| Terms from another client | Accumulated memory | Delete those memories |
 
-**Optimize:** reuse Projects and Skills, right-size model and effort, fix the real bottleneck.
+**Recurring workflows:** reuse Projects and Skills, right-size model and effort, fix the real bottleneck.
 
 ???
 Too long or too short: Claude is guessing the length. Give a word or bullet limit.
@@ -1773,7 +1828,7 @@ Confidently wrong math: offload to code execution, then still check the logic an
 
 If one analyst succeeds and others fail with the same prompt, look for context the first analyst supplies without noticing.
 
-Optimization means lower cost and time at equal quality. Often the slow part is the human steps around Claude. Usage savers: start fresh chats for new tasks, turn off unused connectors, keep project instructions short, lower effort for routine work.
+For a recurring workflow, the goal is lower cost and time at equal quality. Often the slow part is the human steps around Claude. Usage savers: start fresh chats for new tasks, turn off unused connectors, keep project instructions short, lower effort for routine work.
 
 Feedback loop: keep 5–10 test cases for a recurring task and re-run them after each change. Change one variable at a time.
 
@@ -1781,14 +1836,14 @@ Feedback loop: keep 5–10 test cases for a recurring task and re-run them after
 
 class: demo
 
-.demo-banner[Live demo H · Diagnose a bad prompt · ~3 min]
+.demo-banner[Live demo H · Diagnose a bad prompt]
 
 # Run it, retry it, diagnose it, fix the cause
 
 - **Lesson:** `lessons/07-troubleshooting-and-optimization.md` → Demo A: Diagnose and fix a bad prompt
 - **Upload (fix step only):** `assets/demo-files/project-knowledge-brand-voice.md`
-- **Do:** run the bad prompt outside any Project, retry once, walk the checklist aloud, then a new chat with the file
-- **Watch for:** invented names or prices in the bad run · only file-backed facts after the fix
+- **Do:** run the bad prompt in an incognito chat, retry once, run the five-question checklist, then open a new chat with the file
+- **Watch for:** a generic template full of placeholders in the bad run · only file-backed facts after the fix
 
 ```
 Bad:   write a linkedin post about our courses
@@ -1796,15 +1851,21 @@ Fixed: You are writing for Northwind Learning's LinkedIn page. Use the attached 
 ```
 
 ???
+Run time: about 3 min.
+
+Use an incognito chat for the bad prompt. In a normal chat, memory may already know about your courses, and the prompt may not fail.
+
+Expect placeholders such as [Course 1] and [link], with a note that Claude doesn't know your courses. If a run invents details instead, the cause is the same.
+
 The retry gives a different post that is no better. Retrying changed nothing about the cause.
 
-Checklist answers: What changed? Nothing, first attempt. Context? Claude knows nothing about "our courses", the audience, or the rules. Instructions? No audience, length, structure, or tone. Model? Fine for a short post; a bigger model would not know our facts either. Source? None, so any specifics were invented.
+Checklist answers: What changed? Nothing, first attempt. Context? Claude knows nothing about "our courses", the audience, or the rules. Instructions? No audience, length, structure, or tone. Model? Fine for a short post; a bigger model would not know our facts either. Source? None, so Claude left gaps or guessed.
 
 Fixed post: 120–180 words, four-part structure, only 4 weeks, 2 hours per week, live online, 12,000+ learners. No pricing, no banned words. The fact list lets you verify each claim in seconds.
 
 Point out what we did not do: switch models, regenerate, add capital letters. Those are the irrelevant fixes and over-engineering from Segment 1.
 
-Optional, only if Demo F's Project exists and time allows: Lesson 07 Demo B, "What changed?". Add brand-voice-2023-edition.md to the Northwind content Project's knowledge, keep the current file, and ask in a new chat: "Write a promo email for our October webinar on giving feedback." Look for $499 or $399, Brightline Consulting, the promotion statistic, or exclamation points. Remove the 2023 file, change nothing else, rerun. Otherwise assign it as homework.
+Optional, only if Demo F's Project exists and time allows: Lesson 07 Demo B, "What changed?". Add brand-voice-2023-edition.md to the Northwind content Project's knowledge, keep the current file, and ask in a new chat: "Write a promo email for our upcoming webinar on giving feedback." Claude usually says it ignored the 2023 edition because its price and partner mention break the current rules. In some runs the old rules may leak in: $499 or $399, Brightline Consulting, the promotion statistic, or exclamation points. Either way, fix the knowledge. Remove the 2023 file, change nothing else, rerun. Otherwise assign it as homework.
 
 ---
 
@@ -1812,7 +1873,7 @@ class: question
 
 .q-label[Original practice item · D6 · select 1]
 
-.stem[A recruiter wants Claude to score 60 applicants' CVs against the job criteria and automatically send rejection emails to the bottom half. What is the most appropriate approach?]
+.stem[A recruiter wants Claude to score 60 applicants' CVs against the job criteria and automatically send rejection emails to the bottom half. Which approach should the recruiter take?]
 
 .options[
 - **A.** Proceed, because Claude applies the criteria more consistently than people.
@@ -1847,7 +1908,7 @@ Ethics angle: monitor for bias in how criteria get applied. Consistency is not f
 
 class: question
 
-.q-label[Original practice item · D7 · select 1]
+.q-label[Original practice item · D5 · select 1]
 
 .stem[A weekly-summary prompt worked for two months. This week the output skips the "Risks" section. The prompt didn't change, but a teammate added three new reports to the Project knowledge and switched the default model to save usage. What should you do first?]
 
@@ -1865,7 +1926,7 @@ Deciding phrase: "worked for two months" plus two named changes. The stem hands 
 
 class: answer
 
-.q-label[D7 practice item · Answer]
+.q-label[D5 practice item · Answer]
 
 .correct[B · Isolate what changed, one variable at a time]
 
@@ -1890,19 +1951,21 @@ If the model change is the cause, the fix may be raising effort or restoring the
 | Read | Find the constraint: cost, privacy, speed, stakes, policy, audience. |
 | Eliminate | Name the distractor pattern and cross it out. |
 | Choose | The proportionate step that lets work continue safely. |
-| Multiple response | Read "select N" first. Judge each option as true or false. All-or-nothing. |
-| Finish | No blanks. Exactly N picks per multiple-response item. Change an answer only with a named reason. |
+| Multiple response (if you see one) | Read "select N" first. Judge each option as true or false. Assume all-or-nothing (scoring isn't published). |
+| Finish | No blanks. If an item asks for N, pick exactly N. Change an answer only with a named reason. |
 
 ???
-Pass 1 checkpoints: item 15 at about 20 min, 30 at 40, 45 at 60, 60 at 80. Past 2 minutes on an item: pick your best answer, flag it, move on. Behind a checkpoint: speed up on the next few items instead of rushing the last ten.
+Pass 1 checkpoints: item 17 at about 20 min, 35 at 40, 52 at 60, 70 at 80. Past 2 minutes on an item: pick your best answer, flag it, move on. Behind a checkpoint: speed up on the next few items instead of rushing the last ten.
 
 Tie-breaker: choose the option a careful professional would defend to the risk owner.
 
-The longest, most elaborate option often over-engineers. "Most appropriate" does not mean "most thorough."
+The longest, most elaborate option often over-engineers. "Which action first" does not mean "most thorough."
+
+Select-N items: the v1.1 guide says each item states how many responses to select; the current FAQ says multiple choice questions only. Be ready for either.
 
 Two options usually survive elimination. Pick the one that changes the system over the one that compensates around it.
 
-Closed book: no notes, phones, second monitor, smartwatch, or translation tools. Using AI during the exam is prohibited. Online: stay in webcam view the whole time.
+Closed book. Prohibited items (guide, Section 11): mobile phones, smart watches, smart glasses, headphones, study materials, and any recording device. Keep the workspace clear of notes and second monitors. Using AI during the exam is prohibited. Online: stay in webcam view the whole time. Misconduct can invalidate your result, revoke credentials, or ban you from future exams.
 
 ---
 
@@ -1917,7 +1980,7 @@ class: dense
 | "names", "accounts", "PII", "policy restricts" | Anonymize first |
 | "last month", "current", "latest" | Web search or Research, then check citations |
 | "hundreds", "routine", "fast", "cheap" | Faster, lower-cost model |
-| "integrate", "automate with our system" | Escalate to Developers or Architects |
+| "integrate", "automate with our system" | Hand the build to your technical team |
 | "it worked until…" | Find what changed |
 
 ???
@@ -1927,13 +1990,15 @@ These cues come from the core exam logic. Treat them as first instincts. Always 
 
 class: center, middle, cue
 
-.eyebrow-label[1:49 → 1:50 · Segment 4 wrap]
+.eyebrow-label[Segment 4 wrap]
 
 # Q&A
 
 Governance · data · troubleshooting · exam-day tactics
 
 ???
+Clock: 1:49 → 1:50.
+
 One minute. Keep it moving into the study plan.
 
 ---
@@ -1945,7 +2010,7 @@ class: title, divider
 # Your four-week study plan
 
 .chips[
-.chip[All 7 domains · **100%**]
+.chip[All 6 domains · **100%**]
 .chip[Registration and rescheduling]
 .chip[Self-assessment]
 ]
@@ -1963,25 +2028,27 @@ class: dense
 
 | Step | Rule |
 |---|---|
-| Eligibility | Claude Partner Network company email |
-| Register | Partner Academy → pay → schedule with Pearson VUE |
-| Reschedule or cancel | **48 hours ahead** (the safe rule) |
-| ID | Government photo ID. Name matches registration exactly. |
-| Retakes | Wait 14 / 30 / 90 days · max 4 attempts per 12 months |
+| Eligibility | No prerequisites (guide, Section 4) · Claude Partner Network company email (FAQ) |
+| Register | Partner Academy → Continue to Pearson → pay and schedule in one checkout |
+| Reschedule or cancel | Test center **48 h** · Online (OnVUE) **1 h** ahead |
+| ID | Valid, unexpired government photo ID. Name matches registration exactly. |
+| Retakes | Wait 14 / 30 / 90 days · max 4 attempts per rolling 12 months |
 | Renewal | Free, non-proctored, before the 12 months end |
 
 ???
-The exam guide says 24 hours. The FAQ and policies page say 48 hours. Use 48 so you never forfeit the fee.
+Exam Guide v1.1, Section 9: cancel or reschedule up to 48 hours before a test center appointment, or up to 1 hour before an online (OnVUE) appointment. Later changes forfeit the exam fee. Rescheduling keeps your price, including any discount.
 
-Cancelling in Pearson does not refund automatically: email certifications-support@anthropic.com.
+Refunds (Section 9): canceling starts an automatic refund of anything paid at Pearson's checkout (7–10 business days). If you paid through the Anthropic Partner Academy before 8 a.m. PT on November 12, 2026, Anthropic refunds your payment after you cancel, which can take a few extra days. If your refund has not arrived after 10 business days, email certifications-support@anthropic.com.
 
 No-show or late arrival forfeits the fee.
 
-Name corrections: email certifications-support@anthropic.com at least 24 hours before, subject "Name Correction Request". A mismatch at check-in means no exam and no refund.
+Name corrections (Section 10): update your name in your Partner Academy exam profile before scheduling. You can do it yourself once; it locks when you confirm your profile. OnVUE syncs in near real time; test centers sync once a day, so update at least 24 hours ahead. Any later change: certifications-support@anthropic.com. A mismatch at check-in means no exam.
 
-Accommodations: request through Pearson VUE about 10 days ahead, before scheduling.
+Support: certifications-support@anthropic.com for name corrections, sign-in or Pearson access, a missing partner discount, and pre-Nov-12 Partner Academy refunds. partner-support@anthropic.com for your partner record or email domain (FAQ). Pearson support for scheduling, Pearson-checkout refunds, and exam-day issues.
 
-A lapsed credential means the full exam at full fee again. Each retake costs the full fee (with any tier discount).
+Accommodations: request through Pearson and wait for approval before scheduling.
+
+A lapsed credential means the full exam at full fee again. If content changes significantly, Anthropic may require the full exam instead of the renewal assessment (Section 13). The exam fee applies to each attempt.
 
 ---
 
@@ -1992,26 +2059,26 @@ class: dense
 | Week | Focus | Do this |
 |---|---|---|
 | 1 | Blueprint · D3 · D1 | Read the guide. Score the rubric. Prep courses 1–2. Practice Q1–7, Q19–24. |
-| 2 | **D2 (21%)** · D4 | Verify real outputs against sources. Map one workflow. Practice Q8–18, Q25–32. |
-| 3 | D5 · D6 · D7 | Build a Project. Anonymize a file. Run the checklist. Practice Q33–50. Re-score. |
-| 4 | Review | All 50 items in 100 min. Redo your two weakest domains. Confirm logistics. |
+| 2 | **D2 (20%)** · D4 | Verify real outputs against sources. Map one workflow. Practice Q8–18, Q25–32. |
+| 3 | D5 · D6 · troubleshooting | Build a Project. Anonymize a file. Run the checklist. Practice Q33–50. Re-score. |
+| 4 | Review | All 50 items in about 85 min (exam pace). Redo your two weakest domains. Confirm logistics. |
 
-*About 20 hours: 45–60 min on weekdays, 90 min on one weekend day.*
+*About 20–25 hours: 45–60 min on weekdays, 90 min on one weekend day.*
 
 ???
 Day-by-day version in Lesson 08, section 7. Resources: the official 8-course prep path on Partner Academy (about 6.5 hours total), the free AI Fluency and Claude 101 courses on academy.claude.com, and `lessons/practice-questions.md` (50 original items weighted by domain).
 
 Label every miss: Knowledge (didn't know a fact), Reading (missed the constraint or the "select N"), or Judgment (knew the facts, still picked an over-reaction or a fake safeguard). Knowledge misses need the lesson again. Reading misses need slower stems. Judgment misses need more distractor practice.
 
-Ready to book: at least 2 on every objective, 3 on most of D2, and a practice score that holds steady across two attempts a week apart. Week 4 Thursday: confirm the appointment is more than 48 hours out, the ID name matches, and the system test passes.
+Ready to book: at least 2 on every skill, 3 on most of D2, and a practice score that holds steady across two attempts a week apart. Week 4 Thursday: confirm the appointment is still outside the reschedule window (48 h test center, 1 h online), the ID name matches, and the system test passes.
 
 ---
 
-# Score yourself on all 30 objectives
+# Score yourself on all 21 skills
 
 | Score | Meaning |
 |---|---|
-| 0 | I can't explain what this objective means |
+| 0 | I can't explain what this skill means |
 | 1 | I can explain it, but I haven't done it in Claude |
 | 2 | I've done it in Claude with some guidance |
 | 3 | I do it routinely and can say why wrong answers fail |
@@ -2019,15 +2086,15 @@ Ready to book: at least 2 on every objective, 3 on most of D2, and a practice sc
 **Priority = (3 − domain average) × domain weight.** Start with the biggest number.
 
 ???
-Example from Lesson 08: D2 average 1.5 gives (3 − 1.5) × 21 = 31.5. D7 average 1.0 gives (3 − 1.0) × 10 = 20. D2 comes first even though the D7 score is lower, because D2 carries twice the weight.
+Example: D2 average 1.5 gives (3 − 1.5) × 20 = 30. D5 average 1.25 gives (3 − 1.25) × 15 = 26.25. D2 comes first even though the D5 score is lower, because D2 carries more weight.
 
-The 30 objectives are the verbatim bullets from the domain slides today and the exam guide's Section 6.
+The 21 skills are the names on the domain slides today, from the exam guide v1.1, Section 5.
 
 ---
 
 class: demo
 
-.demo-banner[Live demo I · Self-assessment · ~3 min]
+.demo-banner[Live demo I · Self-assessment]
 
 # Score yourself, then let Claude draft the plan
 
@@ -2037,18 +2104,20 @@ class: demo
 - **Watch for:** Claude's arithmetic. Correct it before you adopt the plan. D2 should get real time.
 
 ```
-I'm preparing for the CCAO-F exam. Domain weights: D1 14%, D2 21%, D3 12%, D4 16%, D5 12%, D6 15%, D7 10%.
-My self-assessment scores (0–3): D1: [...] D2: [...] D3: [...] D4: [...] D5: [...] D6: [...] D7: [...]
+I'm preparing for the CCAO-F exam. Domain weights: D1 15%, D2 20%, D3 15%, D4 18%, D5 15%, D6 17%.
+My self-assessment scores (0–3): D1: [...] D2: [...] D3: [...] D4: [...] D5: [...] D6: [...]
 I can study [N] minutes on weekdays and [N] on weekends for four weeks.
-Build a four-week plan as a table (week, day, focus objective, activity). Rank domains by (3 minus my average score) times the domain weight, and show that calculation first.
+Build a four-week plan as a table (week, day, focus skill, activity). Rank domains by (3 minus my average score) times the domain weight, and show that calculation first.
 ```
 
 ???
-Sample scores to paste live: D1 2,2,2,1 · D2 2,1,1,2,2,1 · D3 2,2,2,2 · D4 1,2,2,1,2 · D5 2,2,1,2 · D6 2,1,2,2 · D7 1,1,1.
+Run time: about 3 min.
 
-Correct ranking: D2 31.5, D4 22.4, D7 20, D6 18.75, D1 17.5, D5 15, D3 12. Recompute D2 aloud: average 1.5, (3 − 1.5) × 21 = 31.5.
+Sample scores to paste live (one per skill): D1 2,2,1 · D2 2,1,1,2 · D3 2,2,2 · D4 1,2,2,1 · D5 2,2,1,0 · D6 2,1,2.
 
-The full exercise takes 10 minutes (4 score, 2 calculate, 3 draft, 1 check). Attendees fill in the 30-objective rubric as homework and rescore at the end of Week 3.
+Correct ranking: D2 30, D4 27, D5 26.25, D6 22.67, D1 20, D3 15. Recompute D2 aloud: average 1.5, (3 − 1.5) × 20 = 30.
+
+The full exercise takes 10 minutes (4 score, 2 calculate, 3 draft, 1 check). Attendees fill in the 21-skill rubric as homework and rescore at the end of Week 3.
 
 ---
 
@@ -2096,7 +2165,7 @@ Close the loop on the 4Ds: Delegation chose Claude for drafting, Description sha
 <li><span class="num">2</span><div class="body"><strong>Match the feature and model to the task.</strong><span>Faster tier for volume. Top tier for hard reasoning. Projects for recurring context.</span></div></li>
 <li><span class="num">3</span><div class="body"><strong>Make the task safe, then do it.</strong><span>Anonymize before upload. An instruction to Claude is not a control.</span></div></li>
 <li><span class="num">4</span><div class="body"><strong>Diagnose what changed before you rewrite.</strong><span>One variable at a time.</span></div></li>
-<li><span class="num">5</span><div class="body"><strong>Pick the proportionate step.</strong><span>Escalate integrations and high-stakes calls. Keep the rest of the work moving.</span></div></li>
+<li><span class="num">5</span><div class="body"><strong>Pick the proportionate step.</strong><span>High-stakes calls go to qualified humans for review. Keep the rest of the work moving.</span></div></li>
 </ol>
 ]
 
@@ -2111,7 +2180,7 @@ class: title
 
 # Thank you. Questions?
 
-- [Official Exam Guide v1.0 (PDF)](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542847%2FClaude+Certified+Associate+%E2%80%93+Foundations+Exam+Guide.pdf)
+- [Official Exam Guide v1.1 (PDF)](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf)
 - [Partner Academy prep path](https://anthropic-partners.skilljar.com/path/claude-certified-associate-foundations) · 8 courses
 - [AI Fluency: Framework and Foundations](https://academy.claude.com/courses/ai-fluency-framework-foundations) · academy.claude.com
 - [Course repo](https://github.com/EnkrateiaLucca/claude-advocate-cert) · lessons, 50 practice items, demo files
@@ -2123,7 +2192,7 @@ Final Q&A. Point people to `lessons/practice-questions.md` for 50 original items
 
 Certification FAQ for eligibility and policies: https://anthropic-partners.skilljar.com/page/faq-certifications
 
-Pearson VUE scheduling: pearsonvue.com/us/en/anthropic.html
+Pearson scheduling: pearsonvue.com/us/en/anthropic.html
 
   </textarea>
   <script src="https://remarkjs.com/downloads/remark-latest.min.js"></script>

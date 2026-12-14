@@ -4,22 +4,21 @@ Fifty original, scenario-based questions in the style of the Claude Certified As
 
 **How to use this bank**
 
-- **Timed run:** answer all 50 in 100 minutes (2 minutes each, the same pace as the real exam). Open an answer only after you commit to your choice.
+- **Timed run:** answer all 50 in about 85 minutes (about 1.7 minutes each, the real exam's pace of 70 items in 120 minutes). Open an answer only after you commit to your choice.
 - **Domain drill:** do one domain at a time after the matching lesson.
-- **Multiple-response items** say "Choose TWO". Score them all-or-nothing: you need both correct choices and no wrong ones.
+- **Multiple-response items** say "Choose TWO". Score them all-or-nothing: you need both correct choices and no wrong ones. (The guide and the FAQ differ on whether the real exam has multiple-response items; see Lesson 08.)
 - **Review every miss.** Label it Knowledge, Reading, or Judgment (see Lesson 08), and write down which distractor pattern caught you.
 
-**Weighting.** The number of questions per domain follows the exam weights.
+**Weighting.** Counts roughly follow the weights; D2 has one more and D5 one or two more, while D1, D3, and D6 have slightly fewer than weight × 50. The four troubleshooting and optimization questions (Q47–Q50) count toward D4 or D5.
 
 | Domain | Weight | Questions | Numbers |
 |---|---|---|---|
-| D1 Prompting and Task Execution | 14% | 7 | Q1–Q7 |
-| D2 Output Evaluation and Validation | 21% | 11 | Q8–Q18 |
-| D3 Product and Model Selection | 12% | 6 | Q19–Q24 |
-| D4 Workflow Integration and Solution Design | 16% | 8 | Q25–Q32 |
-| D5 Configuration and Knowledge Management | 12% | 6 | Q33–Q38 |
-| D6 Governance, Risk, and Responsible Use | 15% | 8 | Q39–Q46 |
-| D7 Troubleshooting and Optimization | 10% | 4 | Q47–Q50 |
+| D1 Task Definition and Prompting | 15% | 7 | Q1–Q7 |
+| D2 Output Evaluation and Quality Control | 20% | 11 | Q8–Q18 |
+| D3 Capability, Model, and Context Selection | 15% | 6 | Q19–Q24 |
+| D4 Workflow Design and Integration | 18% | 9 | Q25–Q32, Q49 |
+| D5 Configuration and Knowledge Management | 15% | 9 | Q33–Q38, Q47, Q48, Q50 |
+| D6 Responsible Use, Data Protection, and Governance | 17% | 8 | Q39–Q46 |
 
 **Distractor patterns** named in the explanations: *blind trust*, *fake safeguard*, *irrelevant fix*, *over-reaction*, and *over-engineering*. Lesson 08 describes each one.
 
@@ -27,7 +26,7 @@ Fifty original, scenario-based questions in the style of the Claude Certified As
 
 ---
 
-## Domain 1: Prompting and Task Execution
+## Domain 1: Task Definition and Prompting
 
 ### Q1
 
@@ -179,7 +178,7 @@ A project manager writes, "Summarize the attached 30-page retrospective." The su
 
 ---
 
-## Domain 2: Output Evaluation and Validation
+## Domain 2: Output Evaluation and Quality Control
 
 ### Q8
 
@@ -299,7 +298,7 @@ Which Claude-assisted output most clearly needs review by a qualified person bef
 
 **Answer: D**
 
-**Why D wins:** Insurance decisions are a high-risk category in Anthropic's Usage Policy. The letter affects a person's money and rights, so a qualified professional must review it before it goes out.
+**Why D wins:** The letter goes to a customer and affects that person's money and rights, so a wrong reason or policy term does real harm. A qualified person must review it before it goes out. If Claude also helped determine the claim outcome, Anthropic's Usage Policy treats that as high-risk and requires qualified review and disclosure.
 
 - **A fails:** Offsite themes are low-stakes and internal. A quick glance is enough.
 - **B fails:** You wrote the source and can spot changes yourself.
@@ -406,7 +405,7 @@ Which TWO outputs require review by a qualified human before use? **(Choose TWO.
 
 **Answer: C, E**
 
-**Why C and E win:** Healthcare (C) and employment (E) are high-risk categories. Each output affects a specific person's health or job, so a qualified professional must review it.
+**Why C and E win:** Each output affects a specific person's health (C) or job (E), and an error could do real harm, so a qualified person must review it. Evaluating a worker's performance (E) is also high-risk under Anthropic's Usage Policy, and so is interpreting test results to diagnose or advise (C, if the summary goes beyond explaining what the clinician already concluded).
 
 - **A fails:** Low stakes and internal. A skim is enough.
 - **B fails:** Cosmetic and easy to change.
@@ -416,7 +415,7 @@ Which TWO outputs require review by a qualified human before use? **(Choose TWO.
 
 ---
 
-## Domain 3: Product and Model Selection
+## Domain 3: Capability, Model, and Context Selection
 
 ### Q19
 
@@ -545,7 +544,7 @@ Which TWO tasks fit a Claude Project better than a one-off chat? **(Choose TWO.)
 
 ---
 
-## Domain 4: Workflow Integration and Solution Design
+## Domain 4: Workflow Design and Integration
 
 ### Q25
 
@@ -560,7 +559,7 @@ A head of customer success asks, "Can Claude run our renewal process?" What is t
 
 **Answer: C**
 
-**Why C wins:** "Can Claude do X?" is answered with a division of labor. Mapping the steps shows where Claude helps, where people decide, and which integration work goes to Developers or Architects.
+**Why C wins:** "Can Claude do X?" is answered with a division of labor. Mapping the steps and judging each by reversibility, stakes, need for human judgment, and accountability shows which steps Claude can execute, which a person reviews or keeps, and which integration builds go to the technical team.
 
 - **A fails:** It automates customer-facing, financial actions without analysis or review. *(Blind trust)*
 - **B fails:** Many renewal steps, such as drafting reminders and summarizing account history, suit Claude well. *(Over-reaction)*
@@ -605,7 +604,7 @@ A marketing team produces 12 social posts a week through four steps: research, d
 **Why A wins:** It augments the bottleneck step and keeps the existing review controls. The Project keeps drafts consistent with brand rules.
 
 - **B fails:** It removes a required control on public content. *(Blind trust)*
-- **C fails:** A full redesign is out of proportion to a drafting bottleneck, and building agents belongs with Developers or Architects. *(Over-engineering)*
+- **C fails:** A full redesign is out of proportion to a drafting bottleneck, and building an agent is a job for the technical team, not a fix for one slow step. *(Over-engineering)*
 - **D fails:** "Perfect" is not the standard. Reviewed drafts are safe today. *(Over-reaction)*
 
 </details>
@@ -623,7 +622,7 @@ An operations coordinator spends four hours a week compiling a status report. Th
 
 **Answer: D**
 
-**Why D wins:** Process optimization starts with whether a step should exist. Automating an unused report makes waste faster.
+**Why D wins:** Before designing a repeatable workflow, confirm the step should exist. Automating an unused report makes waste faster.
 
 - **A fails:** It automates before analyzing the requirement. *(Over-engineering)*
 - **B fails:** It speeds up work that may be unnecessary. *(Over-engineering)*
@@ -656,7 +655,7 @@ An associate is briefing a VP on a pilot in which Claude drafts first answers to
 
 Marketing wants Claude to pull new leads from the CRM every night, score them, write the scores back to the CRM, and route hot leads to sales. What is the best step for an associate?
 
-- A. Document the requirements and use case, then bring in a Claude Developer or Architect (or IT) to design the integration.
+- A. Document the requirements and use case, including a human review before scores reach the CRM, then bring in your technical team (or IT) to design the integration.
 - B. Build it yourself with a Project and paste CRM exports into it each night.
 - C. Tell marketing it cannot be done with Claude.
 - D. Give Claude full write access to the CRM and test it in production.
@@ -665,11 +664,11 @@ Marketing wants Claude to pull new leads from the CRM every night, score them, w
 
 **Answer: A**
 
-**Why A wins:** Scheduled, automated integration with a business system is outside the Associate scope. The associate adds value by capturing requirements and escalating the build to the right specialists.
+**Why A wins:** Letting Claude write unreviewed scores back to a live system every night is over-delegation: the write-back is hard to reverse and someone must stay accountable for routing. The associate designs the repeatable workflow (requirements, review step, owner) and hands the integration build to the technical team.
 
 - **B fails:** A manual nightly paste is fragile, can't write back to the CRM, and stretches a Project past its purpose. *(Irrelevant fix)*
 - **C fails:** The use case may be feasible with the right build. *(Over-reaction)*
-- **D fails:** It grants broad write access to a live system without design or testing. *(Blind trust)*
+- **D fails:** It grants unreviewed write access to a live system without design or testing, which is over-delegation. *(Blind trust)*
 
 </details>
 
@@ -697,7 +696,7 @@ A support team is piloting Claude to draft replies to "How do I export my data?"
 
 ### Q32
 
-A training manager is designing a new onboarding curriculum with Claude. Which TWO uses of Claude support solution design and iteration? **(Choose TWO.)**
+A training manager is designing a new onboarding curriculum with Claude. Which TWO uses of Claude fit a sound workflow for this planning deliverable? **(Choose TWO.)**
 
 - A. Have Claude approve the curriculum budget.
 - B. Ask Claude to confirm the curriculum meets employment law and skip the legal check.
@@ -850,7 +849,7 @@ A team Project drafts client newsletters. Which TWO items belong in the Project 
 
 ---
 
-## Domain 6: Governance, Risk, and Responsible Use
+## Domain 6: Responsible Use, Data Protection, and Governance
 
 ### Q39
 
@@ -907,9 +906,9 @@ Company AI policy allows only the company's Team workspace for client work. A co
 
 **Answer: A**
 
-**Why A wins:** Following organizational policy means using the approved workspace. If it falls short, the fix is a request through the policy owner.
+**Why A wins:** Following organizational policy means using the approved workspace. If it falls short, the fix is a request through the policy owner. The policy already covers this case, so the colleague's habit is a training gap, not a policy gap: he needs the rule and its reason.
 
-- **B fails:** Incognito does not make an unapproved account approved. *(Fake safeguard)*
+- **B fails:** Incognito controls retention and memory. It does not make an unapproved account approved. *(Fake safeguard)*
 - **C fails:** A personal privacy setting does not override company policy. *(Fake safeguard)*
 - **D fails:** Drafts contain the same client data. *(Fake safeguard)*
 
@@ -949,7 +948,7 @@ A marketing specialist on a personal Pro plan asks whether her chats can be used
 
 **Answer: C**
 
-**Why C wins:** Free, Pro, and Max are consumer plans with a user-controlled model-improvement setting. Commercial plans such as Team and Enterprise don't train on data by default. Company policy still decides which plan she may use for work.
+**Why C wins:** Free, Pro, Max, and Ultra are consumer plans with a user-controlled model-improvement setting. Commercial plans such as Team and Enterprise don't train on data by default. Company policy still decides which plan she may use for work.
 
 - **A fails:** Paying for Pro does not make it a commercial plan.
 - **B fails:** The setting covers conversations as well as files. The claim is invented.
@@ -959,20 +958,20 @@ A marketing specialist on a personal Pro plan asks whether her chats can be used
 
 ### Q44
 
-A lender's operations team wants Claude to draft letters that explain loan declines to applicants. What does Anthropic's Usage Policy require for this use?
+A lender's operations team wants Claude to assess loan applications and recommend which ones to decline. What does Anthropic's Usage Policy require for this use?
 
-- A. Nothing extra, because the letters are only text.
-- B. Using the most capable model for every letter.
-- C. Adding a line that says the letter may contain errors.
-- D. Review by a qualified professional before the letters are sent, and disclosure that AI was involved.
+- A. Nothing extra, because Claude only makes a recommendation.
+- B. Using the most capable model for every application.
+- C. Adding a line that says the recommendation may contain errors.
+- D. Review by a qualified person before any decision is applied, and telling applicants that AI was used.
 
 <details><summary>Answer</summary>
 
 **Answer: D**
 
-**Why D wins:** Finance and lending is a high-risk use case. The Usage Policy requires a qualified human in the loop and disclosure of AI involvement.
+**Why D wins:** Recommending who is denied a loan is a high-risk use (credit). The Usage Policy requires a qualified person who can change the outcome, and disclosure to the applicant. Drafting a letter after a person has already decided would not be high-risk on its own, but it still deserves review before it goes out.
 
-- **A fails:** The letters affect people's access to credit, whatever their format. *(Blind trust)*
+- **A fails:** A recommendation that decides who gets credit is exactly what the requirement covers. *(Blind trust)*
 - **B fails:** Model choice does not meet the review requirement. *(Over-engineering)*
 - **C fails:** An error disclaimer is neither review nor proper disclosure. *(Fake safeguard)*
 
@@ -1022,7 +1021,9 @@ A marketing intern asks Claude to write five customer testimonials for a new web
 
 ---
 
-## Domain 7: Troubleshooting and Optimization
+## Troubleshooting and optimization (D4 and D5 skills)
+
+These four questions come from Lesson 07. Q47 and Q50 count toward D5 (Configuration Lifecycle and Degradation), Q48 toward D5 (Persistent-Instruction Design), and Q49 toward D4 (Repeatable Workflow Design).
 
 ### Q47
 
@@ -1113,60 +1114,60 @@ Claude's supplier-audit summaries got worse after the team made three changes on
 
 ## Answer key
 
-Objective numbers follow the order of objectives in the exam guide (for example, 2.3 is the third objective in Domain 2).
+Skill names are verbatim from the Exam Guide v1.1, Section 5. Skill numbers follow the guide's order (for example, 2.3 is the third skill in Domain 2).
 
-| Q | Answer | Domain | Objective |
+| Q | Answer | Domain | Skill |
 |---|---|---|---|
-| 1 | C | D1 | 1.1 Create effective prompts for business and technical tasks |
-| 2 | A | D1 | 1.2 Apply task decomposition techniques to structure complex requests |
-| 3 | C | D1 | 1.3 Iterate prompts to improve output quality |
-| 4 | A | D1 | 1.4 Adapt prompting strategies based on task type (analysis, research, drafting, brainstorming) |
-| 5 | D | D1 | 1.4 Adapt prompting strategies based on task type (analysis, research, drafting, brainstorming) |
-| 6 | B | D1 | 1.3 Iterate prompts to improve output quality |
-| 7 | B, D | D1 | 1.1 Create effective prompts for business and technical tasks |
-| 8 | B | D2 | 2.1 Evaluate Claude-generated outputs for accuracy and completeness |
-| 9 | D | D2 | 2.2 Identify hallucinations, inconsistencies, and biases in responses |
-| 10 | C | D2 | 2.2 Identify hallucinations, inconsistencies, and biases in responses |
-| 11 | A | D2 | 2.2 Identify hallucinations, inconsistencies, and biases in responses |
-| 12 | B | D2 | 2.3 Apply fact-checking and validation techniques |
-| 13 | D | D2 | 2.4 Determine when human review or additional verification is required |
-| 14 | C | D2 | 2.5 Edit, adapt, refine, and compare outputs for the intended audience |
-| 15 | B | D2 | 2.6 Organize and curate information and select appropriate output formats (artifacts, inline, structured data) |
-| 16 | A | D2 | 2.6 Organize and curate information and select appropriate output formats (artifacts, inline, structured data) |
-| 17 | A, C | D2 | 2.3 Apply fact-checking and validation techniques |
-| 18 | C, E | D2 | 2.4 Determine when human review or additional verification is required |
-| 19 | D | D3 | 3.1 Select appropriate Claude product features (Projects, research mode, chat, artifacts) |
-| 20 | C | D3 | 3.2 Differentiate between Claude model types (Haiku, Sonnet, Opus) |
-| 21 | A | D3 | 3.3 Align model selection with task requirements (cost, speed, quality) |
-| 22 | B | D3 | 3.4 Understand and manage context limitations and memory considerations (when to restart, summarize, or persist) |
-| 23 | D | D3 | 3.4 Understand and manage context limitations and memory considerations (when to restart, summarize, or persist) |
-| 24 | B, D | D3 | 3.1 Select appropriate Claude product features (Projects, research mode, chat, artifacts) |
-| 25 | C | D4 | 4.1 Apply Claude to analyze requirements and use cases |
-| 26 | B | D4 | 4.2 Leverage Claude for research, planning, and process optimization |
-| 27 | A | D4 | 4.4 Integrate Claude into existing workflows to augment or redesign them |
-| 28 | D | D4 | 4.2 Leverage Claude for research, planning, and process optimization |
-| 29 | B | D4 | 4.5 Communicate Claude's value and limitations to stakeholders |
-| 30 | A | D4 | 4.1 Apply Claude to analyze requirements and use cases |
-| 31 | A, D | D4 | 4.4 Integrate Claude into existing workflows to augment or redesign them |
-| 32 | C, E | D4 | 4.3 Use Claude to support solution design, development, and iteration |
-| 33 | C | D5 | 5.1 Configure Claude Projects with instructions and knowledge sources |
-| 34 | D | D5 | 5.4 Inform, maintain, and update Claude configurations, knowledge sources, and instructions |
-| 35 | A | D5 | 5.2 Manage uploaded knowledge and connectors (e.g., Google Drive, Gmail) |
-| 36 | B | D5 | 5.3 Create effective system-level instructions |
-| 37 | A | D5 | 5.2 Manage uploaded knowledge and connectors (e.g., Google Drive, Gmail) |
-| 38 | B, E | D5 | 5.3 Create effective system-level instructions |
-| 39 | C | D6 | 6.2 Apply data sensitivity, regulatory, and privacy considerations |
-| 40 | D | D6 | 6.1 Identify appropriate and inappropriate use cases |
-| 41 | A | D6 | 6.3 Follow organizational AI policies and governance standards |
-| 42 | B | D6 | 6.4 Understand the ethical implications of AI usage |
-| 43 | C | D6 | 6.2 Apply data sensitivity, regulatory, and privacy considerations |
-| 44 | D | D6 | 6.1 Identify appropriate and inappropriate use cases |
-| 45 | A, D | D6 | 6.2 Apply data sensitivity, regulatory, and privacy considerations |
-| 46 | B, C | D6 | 6.4 Understand the ethical implications of AI usage |
-| 47 | B | D7 | 7.1 Identify, diagnose, and resolve issues with underperforming prompts or poor outputs |
-| 48 | D | D7 | 7.2 Adjust approach based on feedback and results |
-| 49 | C | D7 | 7.3 Optimize workflows for efficiency and effectiveness |
-| 50 | D, E | D7 | 7.1 Identify, diagnose, and resolve issues with underperforming prompts or poor outputs |
+| 1 | C | D1 | 1.1 Prompt Construction |
+| 2 | A | D1 | 1.2 Task Decomposition and Sequencing |
+| 3 | C | D1 | 1.3 Prompt Diagnosis and Iteration |
+| 4 | A | D1 | 1.2 Task Decomposition and Sequencing |
+| 5 | D | D1 | 1.2 Task Decomposition and Sequencing |
+| 6 | B | D1 | 1.3 Prompt Diagnosis and Iteration |
+| 7 | B, D | D1 | 1.1 Prompt Construction |
+| 8 | B | D2 | 2.1 Output Evaluation and Fitness for Purpose |
+| 9 | D | D2 | 2.2 Hallucination Detection and Verification |
+| 10 | C | D2 | 2.2 Hallucination Detection and Verification |
+| 11 | A | D2 | 2.2 Hallucination Detection and Verification |
+| 12 | B | D2 | 2.2 Hallucination Detection and Verification |
+| 13 | D | D2 | 2.3 Review Depth and Escalation |
+| 14 | C | D2 | 2.4 Output Adaptation and Format Selection |
+| 15 | B | D2 | 2.4 Output Adaptation and Format Selection |
+| 16 | A | D2 | 2.4 Output Adaptation and Format Selection |
+| 17 | A, C | D2 | 2.2 Hallucination Detection and Verification |
+| 18 | C, E | D2 | 2.3 Review Depth and Escalation |
+| 19 | D | D3 | 3.1 Capability Selection |
+| 20 | C | D3 | 3.2 Model and Effort Selection |
+| 21 | A | D3 | 3.2 Model and Effort Selection |
+| 22 | B | D3 | 3.3 Context and Memory Management |
+| 23 | D | D3 | 3.3 Context and Memory Management |
+| 24 | B, D | D3 | 3.1 Capability Selection |
+| 25 | C | D4 | 4.2 Delegation and Workflow Redesign |
+| 26 | B | D4 | 4.1 End-to-End Deliverable Workflows |
+| 27 | A | D4 | 4.2 Delegation and Workflow Redesign |
+| 28 | D | D4 | 4.3 Repeatable Workflow Design |
+| 29 | B | D4 | 4.4 Capability Communication |
+| 30 | A | D4 | 4.3 Repeatable Workflow Design |
+| 31 | A, D | D4 | 4.2 Delegation and Workflow Redesign |
+| 32 | C, E | D4 | 4.1 End-to-End Deliverable Workflows |
+| 33 | C | D5 | 5.1 Project Configuration |
+| 34 | D | D5 | 5.4 Configuration Lifecycle and Degradation |
+| 35 | A | D5 | 5.2 Connector and Knowledge Management |
+| 36 | B | D5 | 5.3 Persistent-Instruction Design |
+| 37 | A | D5 | 5.2 Connector and Knowledge Management |
+| 38 | B, E | D5 | 5.3 Persistent-Instruction Design |
+| 39 | C | D6 | 6.2 Data Protection in Practice |
+| 40 | D | D6 | 6.1 Use-Case Appropriateness |
+| 41 | A | D6 | 6.3 Policy, Ethics, and Diligence |
+| 42 | B | D6 | 6.3 Policy, Ethics, and Diligence |
+| 43 | C | D6 | 6.2 Data Protection in Practice |
+| 44 | D | D6 | 6.1 Use-Case Appropriateness |
+| 45 | A, D | D6 | 6.2 Data Protection in Practice |
+| 46 | B, C | D6 | 6.3 Policy, Ethics, and Diligence |
+| 47 | B | D5 | 5.4 Configuration Lifecycle and Degradation |
+| 48 | D | D5 | 5.3 Persistent-Instruction Design |
+| 49 | C | D4 | 4.3 Repeatable Workflow Design |
+| 50 | D, E | D5 | 5.4 Configuration Lifecycle and Degradation |
 
 **Single-answer distribution:** A 10, B 10, C 10, D 10. **Multiple-response items:** Q7, Q17, Q18, Q24, Q31, Q32, Q38, Q45, Q46, Q50.
 

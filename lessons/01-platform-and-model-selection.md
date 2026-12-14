@@ -1,15 +1,14 @@
-# Lesson 1: Platform and Model Selection
+# Lesson 01: Platform and Model Selection
 
-**Exam domain:** D3 Product and Model Selection (12%) · **Time in session:** Segment 1, about 15 minutes
+**Exam domain:** D3 Capability, Model, and Context Selection (15%) · **Time in session:** Segment 1, about 15 minutes
 
 ## What the exam asks
 
-Verbatim objectives from the Exam Guide:
+Verbatim skills from the Exam Guide v1.1, Section 5:
 
-- Select appropriate Claude product features (Projects, research mode, chat, artifacts)
-- Differentiate between Claude model types (Haiku, Sonnet, Opus)
-- Align model selection with task requirements (cost, speed, quality)
-- Understand and manage context limitations and memory considerations (when to restart, summarize, or persist)
+- **Capability Selection.** Analyzing a work task against the available Claude capabilities, including chat, Projects, Artifacts, research, code-executed analysis, Skills, connectors, and memory, and selecting the combination that best accomplishes the task.
+- **Model and Effort Selection.** Evaluating Claude model tiers and effort levels against a task's quality, speed, and cost requirements, including matching tier to task complexity and stakes, recognizing when the faster, lower-cost option is the right choice, and defending the selection against the alternatives.
+- **Context and Memory Management.** Applying context and memory management to long or multi-session work, including when to restart, summarize, persist to a Project, or rely on memory, and maintaining memory quality through review, edits, deletions, and incognito chats.
 
 The official prep course frames this domain as "the four decisions that set the quality ceiling for every Claude session before you write a single prompt": entry point, capability features, model, and context.
 
@@ -23,11 +22,15 @@ The official prep course frames this domain as "the four decisions that set the 
 | Reuse the same reference files and instructions across many chats | **Project** | "every week", "same format", "team", "ongoing" |
 | Get one current fact fast | **Web search** | "today's", "latest price", "who won" |
 | Produce a cited report from many sources | **Research** (web search must be on) | "comprehensive", "compare vendors", "market scan", "with sources" |
-| Reason hard over material you already have | **Extended thinking** or higher **effort** | "complex logic", "trade-offs", "multi-step analysis" |
+| Reason hard over material you already have | Higher **effort** (thinking is always on for current models) | "complex logic", "trade-offs", "multi-step analysis" |
 | Get a standalone deliverable to edit, reuse, or share | **Artifact** | "one-pager", "dashboard", "tracker", "share with the team" |
-| Get a downloadable Word, Excel, PowerPoint, or PDF file | **File creation** (needs code execution and file creation enabled) | ".docx", "spreadsheet", "slide deck to send" |
-| Hand off a multi-step task that ends in a finished file, works in your folders, or runs on a schedule | **Cowork** (desktop app, paid plans) | "every Monday", "in this folder", "finished file" |
-| Write, test, and ship software | **Claude Code** | "code", "repository", "deploy". This is developer territory, so an Associate escalates. |
+| Get exact numbers from data (totals, averages, trends in a spreadsheet) | **Code-executed analysis** | "exact", "calculate", "from this export" |
+| Run the same procedure or house format every time | **Skill** (pre-built or an approved custom Skill) | "same format every time", "house style", "our template" |
+| Work with live content in Google Drive, Gmail, or calendar | **Connector** | "latest version in Drive", "my inbox", "this week's meetings" |
+| Carry preferences and context across chats | **Memory** (review, edit, or delete it in Settings) | "remember how I like it", "across chats" |
+| Build an integration or custom software beyond claude.ai | **Your technical team** (course guidance; the guide doesn't cover building) | "integrate with our system", "build a tool", "deploy" |
+
+Two product features are useful but not named in the exam guide: **file creation** (downloadable Word, Excel, PowerPoint, or PDF files; needs **Create and edit files** on in Settings › Capabilities) and **Cowork mode** (hands off a multi-step task that works in your folders or runs on a schedule; paid plans).
 
 Three rules settle most feature questions:
 
@@ -37,31 +40,31 @@ Three rules settle most feature questions:
 
 ### Decision 2: the model tier
 
-The exam guide names three model families. Learn the trade-off, never the version number.
+The exam guide speaks of model tiers and effort levels without naming models. Learn the trade-off, never the version number.
 
 | Tier | Speed | Cost and usage | Best for | Exam cue |
 |---|---|---|---|---|
 | **Haiku** | Fastest | Lowest | Quick answers, summaries, simple extraction, high-volume routine drafts | "hundreds of", "simple", "fast", "keep usage light" |
-| **Sonnet** | Fast | Moderate | Everyday writing, analysis, and multi-step work. The versatile default. | "typical", "most tasks", "not sure" |
+| **Sonnet** | Fast | Moderate | Everyday writing, analysis, and multi-step work | "typical", "most tasks", "not sure" |
 | **Opus** | Slower | Highest | Deep reasoning, complex analysis, hard judgment calls that justify the cost | "complex", "nuanced", "high-stakes reasoning" |
 
-Anthropic's current lineup also includes **Fable**, a newer tier above Opus for long, complex tasks with fewer check-ins. The exam guide names three tiers, so answer exam items with Haiku, Sonnet, and Opus.
+Anthropic's current lineup also includes **Fable**, a newer tier above Opus for long, complex tasks with fewer check-ins. Exam items test the trade-off between tiers, not the names in the lineup.
 
-The tested logic comes straight from official Sample 2: match "a faster, lower-cost model" to "straightforward, high-volume tasks," and reserve "the most capable model for complex reasoning." Two answers are wrong every time:
+The skill text sets the tested logic in three parts: "matching tier to task complexity and stakes, recognizing when the faster, lower-cost option is the right choice, and defending the selection against the alternatives." A faster, lower-cost model fits straightforward, high-volume tasks; the most capable model is for complex reasoning and high stakes. Two answers are wrong every time:
 
 - **Strongest model everywhere.** It wastes the cost and latency budget.
 - **Smallest model for hard work.** It under-serves complex reasoning.
 
-Escalate on evidence. Start with Sonnet. Move to Opus when you have tested Sonnet on the task and it struggled.
+Adjust on evidence. On paid plans Opus is the default. Lower the effort first; move to a smaller tier when the task is simple and high-volume.
 
 ### The effort lever
 
-Model choice is one lever. Effort (and extended thinking) is a second.
+Model choice is one lever. Effort is the second: **Low**, **Medium**, **High**, **Extra high**, or **Max**. Thinking is always on for current models.
 
 | Lever | What it changes | Use it when |
 |---|---|---|
 | **Model** | Capability and cost | The task needs more (or less) raw capability |
-| **Effort / extended thinking** | How thoroughly Claude works before answering. Cost goes up. The model's core capability stays the same. | The model is capable, but the task needs more careful reasoning, or the work is routine and needs less |
+| **Effort** (Low → Max) | How thoroughly Claude works before answering. Cost goes up. The model's core capability stays the same. | The model is capable, but the task needs more careful reasoning, or the work is routine and needs less |
 
 Signs of too little effort: missed instructions, unfinished work. Signs of too much: verbose answers with no quality gain, scope creep, slow replies to simple questions. Think in **cost per task**. A stronger setup that finishes in one turn can cost less than a cheap one that needs five follow-ups.
 
@@ -69,7 +72,7 @@ A bigger model does not fix a missing source, a vague prompt, or a policy proble
 
 ### Decision 3: context
 
-The **context window** holds everything Claude can attend to in one conversation: your messages, its replies, and uploaded files. Standard windows hold roughly 500 pages of text, and some plans and models offer more. Four facts matter for the exam:
+The **context window** holds everything Claude can attend to in one conversation: your messages, its replies, and uploaded files. Windows go up to 1M tokens on paid plans with the newest models (others 500K or 200K); these figures are background only, since the guide says items do not require recall of context-window sizes. Four facts matter for the exam:
 
 - **The whole conversation is re-sent every turn.** Long chats cost more usage and slow down. A fresh chat is often the cheapest way to get a good answer.
 - **Attention is finite.** Key facts buried in the middle of long material get missed more often. Put the most important instructions at the start and end.
@@ -91,7 +94,8 @@ The **context window** holds everything Claude can attend to in one conversation
 ### Memory and Incognito
 
 - Claude does not learn from your corrections. It responds only to what is in context. A correction lasts only if it is persisted somewhere.
-- **Memory** saves useful context across chats. It is on by default for Free, Pro, and Max. On Team and Enterprise, owners control it. Each Project has its own memory space. You can view, edit, and delete memory in Settings.
+- **Memory** saves useful context across chats. It is on by default for Free, Pro, Max, and Ultra. On Team and Enterprise, owners control it. Each Project has its own memory space. You can view, edit, and delete memory in Settings.
+- **Keep memory clean.** Review it regularly. Edit a wrong entry; delete stale ones and anything carried over from another client or workstream. Use an incognito chat when a conversation shouldn't feed memory. Rely on memory for preferences, not for reference facts.
 - **Search and reference chats** (paid plans) lets Claude look up past conversations.
 - **Incognito chats** are not saved to your history and are not searched in later chats. They still follow your organization's retention policy. Incognito does not make restricted data safe to upload.
 - Memory is a convenience. It is not a source of truth, and it does not replace Project knowledge for reference material.
@@ -100,7 +104,7 @@ The **context window** holds everything Claude can attend to in one conversation
 
 | Trap | Why it fails |
 |---|---|
-| "Use the most capable model for everything" | Over-engineering. Ignores cost and speed (official Sample 2, option A). |
+| "Use the most capable model for everything" | Over-engineering. Ignores cost and speed. |
 | "Upgrade the model" when the output lacks facts or context | Irrelevant fix. The problem is the input. |
 | "Use Research mode" for a single quick fact | Over-engineering. Web search answers it in seconds. |
 | "Claude will remember what I told it last week" | Only through memory, a Project, or instructions. A new chat outside those starts blank. |
@@ -122,15 +126,17 @@ The **context window** holds everything Claude can attend to in one conversation
 | 2 | A consultant needs a cited comparison of five project-management vendors for a client. |
 | 3 | A teacher writes weekly parent newsletters from the same school calendar and style guide. |
 | 4 | A marketer wants a one-page launch brief the whole team will edit and reuse. |
-| 5 | An ops lead wants a status roll-up file created from a folder of reports every Monday morning. |
-| 6 | A finance analyst needs a downloadable Excel file with formulas for a vendor comparison. |
+| 5 | An ops lead wants each weekly roll-up to draw on the latest status reports in a shared Google Drive folder. |
+| 6 | A finance analyst needs the exact average discount across a 2,000-row vendor export. |
 | 7 | A comms manager is brainstorming headline angles for a press release. |
 | 8 | A colleague wants to build an internal tool that pulls tickets from the help-desk system automatically. |
+| 9 | A team wants every client proposal produced in the same house format and section order. |
+| 10 | A writer is tired of restating "UK spelling, no bullet lists" at the start of every chat. |
 
 <details>
 <summary>Answers</summary>
 
-1. Web search. 2. Research. 3. Project. 4. Artifact. 5. Cowork scheduled task. 6. File creation. 7. Chat. 8. Escalate to a Claude Developer or Architect. System integration is outside the Associate scope.
+1. Web search. 2. Research. 3. Project. 4. Artifact. 5. Connector (live Drive content). 6. Code-executed analysis (the number must be exact). 7. Chat. 8. Hand the build to your technical team: a custom integration goes beyond claude.ai work. 9. Skill (same procedure every time). 10. Memory, or personal instructions in Settings.
 
 </details>
 
@@ -149,7 +155,7 @@ Summarize the attached meeting notes in five bullet points. Then flag the one it
 
 **What a good result looks like:** both models produce a usable summary. Compare where the answers differ. Look at which item each flags. A strong answer flags the ticket CSV that contains customer emails (legal must check it before sharing) or the request to let AI send promo emails automatically. Ignore length. Judge substance.
 
-**Debrief:** for a short summary, the faster tier is often good enough, and that is the Sample 2 logic. When the task needs judgment about risk, compare the tiers on that part of the answer. Choose the smallest model that holds quality on the task you actually run.
+**Debrief:** for a short summary, the faster tier is often good enough, and that is the logic the exam tests. When the task needs judgment about risk, compare the tiers on that part of the answer. Choose the smallest model that holds quality on the task you actually run.
 
 ## Demo B: drift, summarize, start fresh
 
@@ -168,7 +174,7 @@ For this whole conversation, follow two rules: answer in at most 3 bullet points
 2. Ask a few follow-ups, then pull the chat off course with a long tangent:
 
 ```
-Forget the format for a moment. Write me a 400-word brainstorm of ideas for the Q4 webinar theme.
+Forget the format for a moment. Write me a 400-word brainstorm of ideas for the Q1 webinar theme.
 ```
 
 ```
@@ -188,12 +194,12 @@ Write a handoff summary I can paste into a new chat. Include: the goal, decision
 
 **What a good result looks like:** the new chat follows both rules from the first answer, with a much shorter context.
 
-**Debrief:** restart when a chat drifts, summarize to carry decisions forward, and persist rules you will need again. If this were a weekly ops sync, the two formatting rules belong in Project instructions so every chat starts with them. That is the D3 objective "when to restart, summarize, or persist" in one exercise.
+**Debrief:** restart when a chat drifts, summarize to carry decisions forward, and persist rules you will need again. If this were a weekly ops sync, the two formatting rules belong in Project instructions so every chat starts with them. That is the D3 skill "when to restart, summarize, persist to a Project, or rely on memory" in one exercise.
 
 ## Use cases to work through
 
 1. **Marketer: 300 product-tag descriptions by Friday.** Each is two sentences from a short spec. Suggested approach: Haiku (or Sonnet with low effort), a single tested prompt with one example, and spot checks on a sample. Opus would waste cost on routine work.
-2. **Consultant: board memo on a merger's operational risks.** It requires weighing conflicting evidence across several long documents. Suggested approach: Opus, or Sonnet with extended thinking, with documents uploaded and the key question placed at the end of the prompt. Verify every figure before it goes to the board.
+2. **Consultant: board memo on a merger's operational risks.** It requires weighing conflicting evidence across several long documents. Suggested approach: Opus, or Sonnet at higher effort, with documents uploaded and the key question placed at the end of the prompt. Verify every figure before it goes to the board.
 3. **PM: "What changed in our competitor's pricing this quarter?"** Suggested approach: Research with web search on, then open the cited pages for the key numbers. A bigger model does not know events after its training data.
 4. **Ops lead: a 70-turn chat now ignores the agreed report template.** Suggested approach: ask for a handoff summary, start fresh, and move the template into Project instructions so it applies to every future chat.
 
@@ -214,7 +220,7 @@ Write a handoff summary I can paste into a new chat. Include: the goal, decision
 
 ## Official resources
 
-- Choosing the right Claude model (Academy tutorial): https://academy.claude.com/tutorials/choosing-the-right-claude-model
+- Choosing a Claude model for work (Academy tutorial): https://academy.claude.com/tutorials/choosing-a-claude-model-for-work
 - Selecting the right effort setting: https://academy.claude.com/tutorials/how-to-select-the-right-effort-setting-for-claude-cowork-and-chat
 - Research mode for deep dives (Claude 101): https://academy.claude.com/courses/claude-101/research-mode-for-deep-dives
 - Chat, Cowork, and Code in the desktop app (Claude 101): https://academy.claude.com/courses/claude-101/claude-desktop-app-chat-cowork-code
@@ -227,4 +233,4 @@ Write a handoff summary I can paste into a new chat. Include: the goal, decision
 
 ---
 
-**Next:** [Lesson 2: Prompting and Task Execution](02-prompting-and-task-execution.md)
+**Next:** [Lesson 02: Task Definition and Prompting](02-prompting-and-task-execution.md)
